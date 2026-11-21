@@ -1,0 +1,366 @@
+{%- comment -%}
+  My Néroli: personal account page inside the theme.
+
+  Security: everything personal here is rendered server-side by Shopify from the `customer`
+  object, which only exists when the visitor is signed in, and only ever holds that visitor's
+  own record. No API calls, keys or tokens are used.
+
+  - Total orders: customer.orders_count (Shopify's own count of orders the customer placed).
+  - My points: intentionally "Coming soon" until a real loyalty system is connected.
+  - Orders link: routes.account_url (Shopify's hosted orders page for this customer).
+  - Sign-in: Shopify's customer authentication, returning to this page afterwards.
+{%- endcomment -%}
+
+{%- liquid
+  # After signing in, Shopify returns the customer to this page (return_to accepts relative URLs only).
+  assign return_path = request.path | default: '/pages/my-neroli'
+  assign encoded_return = return_path | url_encode
+  assign login_url = '/customer_authentication/login?return_to=' | append: encoded_return
+
+  assign account_parts = routes.account_url | split: '?'
+  assign account_base = account_parts | first
+  assign account_query = ''
+  if account_parts.size > 1
+    assign account_query = '?' | append: account_parts.last
+  endif
+  assign profile_url = account_base | append: '/profile' | append: account_query
+-%}
+
+<div class="neroli-account" style="--na-panel: {{ section.settings.panel_color }}; --na-accent: {{ section.settings.accent_color }};">
+  {%- if customer -%}
+    {%- comment -%} ---------- Signed in ---------- {%- endcomment -%}
+    <div class="neroli-account__hero">
+      <p class="neroli-account__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1 class="neroli-account__heading">
+        {%- if customer.first_name != blank -%}
+          Welcome back, {{ customer.first_name | escape }}
+        {%- else -%}
+          Welcome back
+        {%- endif -%}
+      </h1>
+      {%- if section.settings.intro != blank -%}
+        <p class="neroli-account__intro">{{ section.settings.intro }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="neroli-account__container">
+      <div class="neroli-account__stats">
+        <div class="neroli-account__card">
+          <p class="neroli-account__label">Total Orders</p>
+          <p class="neroli-account__value">{{ customer.orders_count }}</p>
+          <p class="neroli-account__note">
+            {%- if customer.orders_count == 0 -%}
+              Your first Néroli piece is waiting for you.
+            {%- elsif customer.orders_count == 1 -%}
+              Thank you for your order.
+            {%- else -%}
+              Thank you for being part of Néroli.
+            {%- endif -%}
+          </p>
+          <a class="neroli-account__link" href="{{ routes.account_url }}">View my orders <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="neroli-account__card">
+          <p class="neroli-account__label">My Points</p>
+          <p class="neroli-account__value neroli-account__value--soon">Coming soon</p>
+          <p class="neroli-account__note">Our loyalty program is on its way.</p>
+          <a class="neroli-account__link" href="#how-points-work">How points work <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <nav class="neroli-account__quick" aria-label="Account links">
+        <a href="{{ routes.account_url }}">My orders</a>
+        <a href="{{ profile_url }}">Profile &amp; addresses</a>
+        <a href="{{ routes.all_products_collection_url }}">Shop the collection</a>
+        <a href="{{ routes.account_logout_url }}">Sign out</a>
+      </nav>
+
+      <div class="neroli-account__points-info" id="how-points-work">
+        <p class="neroli-account__eyebrow">How points work</p>
+        <h2 class="neroli-account__subheading">{{ section.settings.points_heading }}</h2>
+        <div class="neroli-account__points-text">{{ section.settings.points_text }}</div>
+      </div>
+    </div>
+  {%- else -%}
+    {%- comment -%} ---------- Signed out ---------- {%- endcomment -%}
+    <div class="neroli-account__signin">
+      <p class="neroli-account__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h1 class="neroli-account__heading">Sign in to My Néroli</h1>
+      <p class="neroli-account__intro">Sign in to see your orders and your personal Néroli account.</p>
+      <div class="neroli-account__actions">
+        <a class="neroli-account__button" href="{{ login_url }}" data-neroli-join-open="signin">Sign in</a>
+        <a class="neroli-account__button neroli-account__button--ghost" href="#join" data-neroli-join-open="create">Create an account</a>
+      </div>
+      <p class="neroli-account__fineprint">New here? Create an account and get 10% off your first order.</p>
+    </div>
+  {%- endif -%}
+</div>
+
+{% stylesheet %}
+  .neroli-account {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    padding-block-end: clamp(64px, 9vw, 120px);
+  }
+
+  .neroli-account__eyebrow {
+    margin: 0 0 0.875rem;
+    font-family: var(--font-body--family);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(var(--color-foreground-rgb) / 0.6);
+  }
+
+  .neroli-account__heading {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+    font-weight: 400;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .neroli-account__intro {
+    max-width: 34em;
+    margin: 1.1rem auto 0;
+    font-family: var(--font-body--family);
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+    line-height: 1.7;
+    color: rgb(var(--color-foreground-rgb) / 0.75);
+  }
+
+  /* Hero */
+  .neroli-account__hero {
+    background: var(--na-panel);
+    padding: clamp(56px, 8vw, 104px) clamp(16px, 4vw, 48px) clamp(96px, 12vw, 152px);
+    text-align: center;
+  }
+
+  .neroli-account__container {
+    max-width: 960px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 48px);
+  }
+
+  /* Stat cards overlap the hero for a layered feel */
+  .neroli-account__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(16px, 2.5vw, 28px);
+    margin-top: calc(clamp(56px, 8vw, 96px) * -1);
+  }
+
+  .neroli-account__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(32px, 4vw, 48px) clamp(20px, 3vw, 36px);
+    background: var(--color-background);
+    border: 1px solid rgb(var(--color-foreground-rgb) / 0.08);
+    box-shadow: 0 18px 40px -28px rgb(43 36 32 / 0.35);
+    text-align: center;
+  }
+
+  .neroli-account__label {
+    margin: 0;
+    font-family: var(--font-body--family);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(var(--color-foreground-rgb) / 0.6);
+  }
+
+  .neroli-account__label::after {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 1px;
+    margin: 0.875rem auto 0;
+    background: var(--na-accent);
+  }
+
+  .neroli-account__value {
+    margin: 1.25rem 0 0.5rem;
+    font-family: var(--font-heading--family);
+    font-size: clamp(3rem, 2.2rem + 3.2vw, 4.5rem);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .neroli-account__value--soon {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+    font-style: italic;
+    line-height: 1.15;
+    padding-block: clamp(0.4rem, 1vw, 0.9rem);
+    color: rgb(var(--color-foreground-rgb) / 0.8);
+  }
+
+  .neroli-account__note {
+    margin: 0 0 1.5rem;
+    font-family: var(--font-body--family);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: rgb(var(--color-foreground-rgb) / 0.7);
+  }
+
+  .neroli-account__link {
+    margin-top: auto;
+    font-family: var(--font-body--family);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-foreground);
+    text-decoration: none;
+    border-bottom: 1px solid var(--na-accent);
+    padding-bottom: 3px;
+    transition: border-color 0.25s ease;
+  }
+
+  .neroli-account__link:hover {
+    border-color: var(--color-foreground);
+  }
+
+  /* Quick links */
+  .neroli-account__quick {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: clamp(32px, 4vw, 48px);
+  }
+
+  .neroli-account__quick a {
+    padding: 0.7rem 1.25rem;
+    border: 1px solid rgb(var(--color-foreground-rgb) / 0.15);
+    border-radius: 999px;
+    font-family: var(--font-body--family);
+    font-size: 0.875rem;
+    color: var(--color-foreground);
+    text-decoration: none;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .neroli-account__quick a:hover {
+    background: var(--na-panel);
+    border-color: var(--na-accent);
+  }
+
+  /* How points work */
+  .neroli-account__points-info {
+    margin-top: clamp(56px, 8vw, 96px);
+    padding: clamp(36px, 5vw, 56px) clamp(20px, 4vw, 56px);
+    background: var(--na-panel);
+    text-align: center;
+    scroll-margin-top: 120px;
+  }
+
+  .neroli-account__subheading {
+    margin: 0 0 1rem;
+    font-family: var(--font-heading--family);
+    font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.25rem);
+    font-weight: 400;
+  }
+
+  .neroli-account__points-text {
+    max-width: 36em;
+    margin-inline: auto;
+    font-family: var(--font-body--family);
+    line-height: 1.7;
+    color: rgb(var(--color-foreground-rgb) / 0.75);
+  }
+
+  .neroli-account__points-text p {
+    margin: 0;
+  }
+
+  /* Signed out */
+  .neroli-account__signin {
+    max-width: 640px;
+    margin: clamp(32px, 6vw, 72px) auto 0;
+    padding: clamp(48px, 7vw, 88px) clamp(20px, 5vw, 64px);
+    background: var(--na-panel);
+    text-align: center;
+  }
+
+  .neroli-account__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 2rem;
+  }
+
+  .neroli-account__button {
+    min-width: 200px;
+    padding: 1rem 2rem;
+    border: 1px solid var(--na-accent);
+    background: var(--na-accent);
+    color: #2b2420;
+    font-family: var(--font-body--family);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .neroli-account__button:hover,
+  .neroli-account__button--ghost {
+    background: transparent;
+    color: var(--color-foreground);
+  }
+
+  .neroli-account__button--ghost:hover {
+    background: var(--na-accent);
+    color: #2b2420;
+  }
+
+  .neroli-account__fineprint {
+    margin: 1.25rem 0 0;
+    font-family: var(--font-body--family);
+    font-size: 0.8125rem;
+    color: rgb(var(--color-foreground-rgb) / 0.6);
+  }
+
+  .neroli-account a:focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 3px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .neroli-account__stats {
+      grid-template-columns: 1fr;
+    }
+
+    .neroli-account__button {
+      width: 100%;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Néroli account",
+  "tag": "section",
+  "class": "section-wrapper",
+  "settings": [
+    { "type": "paragraph", "content": "Personal details are only shown to signed-in customers. Signed-out visitors see a sign-in prompt." },
+    { "type": "color", "id": "panel_color", "label": "Panel color", "default": "#F1EFEC" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#CFA0A0" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "My Néroli" },
+    { "type": "text", "id": "intro", "label": "Welcome text", "default": "Your personal space for orders, rewards and everything Néroli." },
+    { "type": "header", "content": "How points work" },
+    { "type": "text", "id": "points_heading", "label": "Heading", "default": "Rewards are coming soon" },
+    { "type": "richtext", "id": "points_text", "label": "Text", "default": "<p>We're preparing a loyalty program that rewards you for every order. Full details will appear here when it launches.</p>" }
+  ],
+  "presets": [
+    { "name": "Néroli account" }
+  ]
+}
+{% endschema %}

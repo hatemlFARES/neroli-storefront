@@ -1,0 +1,859 @@
+{%- comment -%}
+  Néroli join / sign-in popup + footer band.
+
+  Two tabs:
+  - Create account: Shopify's storefront customer form (creates the customer record with
+    email and first/last name; phone + city are also saved as tags and copied to the City field by Flow).
+    The account is NOT verified at this point. The success screen asks the customer to verify
+    their email, which happens on Shopify's hosted sign-in (one-time code).
+  - Sign in: a plain GET form to Shopify's /customer_authentication/login with login_hint (email
+    pre-filled) and return_to (back to My Néroli). All authentication stays with Shopify.
+  Shop (and Google, when enabled in Settings > Customer accounts) are offered on Shopify's hosted
+  sign-in page, one click from this popup.
+{%- endcomment -%}
+
+{%- liquid
+  assign code = section.settings.discount_code | strip | upcase
+  assign shop_url = section.settings.shop_link | default: routes.all_products_collection_url
+  assign apply_url = '/discount/' | append: code | append: '?redirect=' | append: shop_url
+
+  assign account_path = section.settings.account_path | default: '/pages/my-neroli'
+  assign encoded_account_path = account_path | url_encode
+  assign login_base = '/customer_authentication/login?return_to=' | append: encoded_account_path
+-%}
+
+<neroli-join
+  class="neroli-join"
+  data-popup="{{ section.settings.enable_popup }}"
+  data-delay="{{ section.settings.popup_delay }}"
+  data-login-base="{{ login_base }}"
+  style="--nj-bg: {{ section.settings.background_color }}; --nj-accent: {{ section.settings.accent_color }};"
+>
+  {%- comment -%} Footer band {%- endcomment -%}
+  <div class="neroli-join__band">
+    <div class="neroli-join__band-inner">
+      <div class="neroli-join__copyblock">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="neroli-join__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h2 class="neroli-join__heading">{{ section.settings.heading }}</h2>
+        <p class="neroli-join__text">{{ section.settings.text }}</p>
+      </div>
+
+      <div class="neroli-join__band-action">
+        {%- if customer -%}
+          <a class="neroli-join__button" href="{{ account_path }}">Go to My Néroli</a>
+        {%- else -%}
+          <button type="button" class="neroli-join__button" data-open="create">{{ section.settings.footer_button }}</button>
+          <p class="neroli-join__fineprint">{{ section.settings.fineprint }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- unless customer -%}
+    {%- comment -%} Popup: first visit, footer button, header account icon, or links ending in #join / #signin {%- endcomment -%}
+    <dialog class="neroli-join__dialog" aria-label="Néroli account">
+      <div class="neroli-join__dialog-grid">
+        <div class="neroli-join__dialog-media">
+          {%- if section.settings.popup_image != blank -%}
+            {{
+              section.settings.popup_image
+              | image_url: width: 900
+              | image_tag:
+                widths: '450, 600, 900',
+                sizes: '(min-width: 750px) 380px, 100vw',
+                class: 'neroli-join__dialog-image',
+                loading: 'lazy',
+                alt: ''
+            }}
+          {%- endif -%}
+        </div>
+
+        <div class="neroli-join__dialog-content">
+          <button type="button" class="neroli-join__close" data-close aria-label="Close">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+
+          <div class="neroli-join__tabs" role="tablist" aria-label="Account">
+            <button type="button" role="tab" class="neroli-join__tab" id="NeroliJoin-tab-create" aria-controls="NeroliJoin-panel-create" aria-selected="true" data-tab="create">Create account</button>
+            <button type="button" role="tab" class="neroli-join__tab" id="NeroliJoin-tab-signin" aria-controls="NeroliJoin-panel-signin" aria-selected="false" tabindex="-1" data-tab="signin">Sign in</button>
+          </div>
+
+          {%- comment -%} ---------- Create account ---------- {%- endcomment -%}
+          <div class="neroli-join__panel" role="tabpanel" id="NeroliJoin-panel-create" aria-labelledby="NeroliJoin-tab-create" data-panel="create">
+            {%- form 'customer', id: 'NeroliJoinPopup', class: 'neroli-join__form' -%}
+              {%- comment -%}
+                Shopify's storefront customer form saves email (and usually first/last name).
+                Phone and city are also saved as customer tags; JavaScript fills the tags on submit.
+              {%- endcomment -%}
+              <input type="hidden" name="contact[tags]" value="newsletter,neroli-welcome" data-tags>
+              {%- if form.posted_successfully? -%}
+                <div class="neroli-join__success" data-success>
+                  <p class="neroli-join__success-title">{{ section.settings.success_heading }}</p>
+                  <p class="neroli-join__success-text">{{ section.settings.success_text }}</p>
+
+                  <ol class="neroli-join__steps">
+                    <li class="is-done"><span aria-hidden="true">✓</span> Your details are saved</li>
+                    <li><span aria-hidden="true">2</span> Verify your email with a 6-digit code</li>
+                    <li><span aria-hidden="true">3</span> Enter My Néroli</li>
+                  </ol>
+
+                  <a class="neroli-join__button neroli-join__button--full" href="{{ login_base }}" data-verify-link>Verify my email</a>
+                  <p class="neroli-join__verify-note" data-verify-note hidden>We'll send the code to <strong data-verify-email></strong></p>
+
+                  <div class="neroli-join__gift">
+                    <p class="neroli-join__gift-label">Your welcome gift: 10% off your first order.<br>Use it at checkout whenever you're ready.</p>
+                    <div class="neroli-join__code">
+                      <span class="neroli-join__code-value">{{ code }}</span>
+                      <button type="button" class="neroli-join__copy" data-copy="{{ code }}">Copy</button>
+                    </div>
+                    <a class="neroli-join__textlink" href="{{ apply_url }}">{{ section.settings.success_button }}</a>
+                  </div>
+                </div>
+              {%- else -%}
+                <h2 class="neroli-join__heading">{{ section.settings.popup_heading }}</h2>
+                <p class="neroli-join__text">{{ section.settings.text }}</p>
+
+                <div class="neroli-join__grid">
+                  <div class="neroli-join__field">
+                    <label for="NeroliJoin-first">First name</label>
+                    <input id="NeroliJoin-first" class="neroli-join__input" type="text" name="contact[first_name]" autocomplete="given-name" data-field="first" required>
+                  </div>
+                  <div class="neroli-join__field">
+                    <label for="NeroliJoin-last">Last name</label>
+                    <input id="NeroliJoin-last" class="neroli-join__input" type="text" name="contact[last_name]" autocomplete="family-name" data-field="last" required>
+                  </div>
+                  <div class="neroli-join__field neroli-join__field--full">
+                    <label for="NeroliJoin-email">Email</label>
+                    <input id="NeroliJoin-email" class="neroli-join__input" type="email" name="contact[email]" autocomplete="email" autocorrect="off" autocapitalize="off" data-field="email" required>
+                  </div>
+                  <div class="neroli-join__field">
+                    <label for="NeroliJoin-city">City</label>
+                    <input id="NeroliJoin-city" class="neroli-join__input" type="text" autocomplete="address-level2" data-field="city" required>
+                  </div>
+                  <div class="neroli-join__field">
+                    <label for="NeroliJoin-phone">Phone (optional)</label>
+                    <input id="NeroliJoin-phone" class="neroli-join__input" type="tel" name="contact[phone]" autocomplete="tel" inputmode="tel" pattern="[0-9+\-\s()]{7,20}" data-field="phone">
+                  </div>
+                </div>
+
+                <button type="submit" class="neroli-join__button neroli-join__button--full">{{ section.settings.button_label }}</button>
+                {%- if form.errors -%}
+                  <p class="neroli-join__error">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+                {%- endif -%}
+                <p class="neroli-join__signin">Already have an account? <button type="button" class="neroli-join__inline" data-tab-switch="signin">Sign in</button></p>
+                <p class="neroli-join__fineprint">{{ section.settings.fineprint }}</p>
+              {%- endif -%}
+            {%- endform -%}
+          </div>
+
+          {%- comment -%} ---------- Sign in ---------- {%- endcomment -%}
+          <div class="neroli-join__panel" role="tabpanel" id="NeroliJoin-panel-signin" aria-labelledby="NeroliJoin-tab-signin" data-panel="signin" hidden>
+            <h2 class="neroli-join__heading">{{ section.settings.signin_heading }}</h2>
+            <p class="neroli-join__text">{{ section.settings.signin_text }}</p>
+
+            <a class="neroli-join__shop" href="{{ login_base }}">{{ section.settings.shop_label }}</a>
+            {%- if section.settings.shop_note != blank -%}
+              <p class="neroli-join__shop-note">{{ section.settings.shop_note }}</p>
+            {%- endif -%}
+
+            <div class="neroli-join__divider"><span>or with your email</span></div>
+
+            <form class="neroli-join__form" action="/customer_authentication/login" method="get">
+              <input type="hidden" name="return_to" value="{{ account_path }}">
+              <div class="neroli-join__field neroli-join__field--full">
+                <label for="NeroliSignin-email">Email</label>
+                <input id="NeroliSignin-email" class="neroli-join__input" type="email" name="login_hint" autocomplete="email" autocorrect="off" autocapitalize="off" required>
+              </div>
+              <button type="submit" class="neroli-join__button neroli-join__button--full">Continue</button>
+            </form>
+            <p class="neroli-join__fineprint">We'll email you a secure 6-digit code. No password needed.</p>
+            <p class="neroli-join__signin">New to Néroli? <button type="button" class="neroli-join__inline" data-tab-switch="create">Create an account</button></p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  {%- endunless -%}
+</neroli-join>
+
+{% javascript %}
+  if (!customElements.get('neroli-join')) {
+    const store = {
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+      sget(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+      sset(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} },
+      sremove(k) { try { sessionStorage.removeItem(k); } catch (e) {} },
+    };
+
+    class NeroliJoin extends HTMLElement {
+      connectedCallback() {
+        this.dialog = this.querySelector('dialog');
+        this.tabs = [...this.querySelectorAll('[data-tab]')];
+        this.panels = [...this.querySelectorAll('[data-panel]')];
+        const posted = new URLSearchParams(location.search).get('customer_posted') === 'true';
+
+        // Create account: copy name, phone and city into customer tags (saved on the customer profile),
+        // and hand the email to the success screen (session storage, removed as soon as it is read)
+        // so Shopify's verification step can be pre-filled. Nothing personal is kept in localStorage.
+        const createForm = this.querySelector('#NeroliJoinPopup');
+        createForm?.addEventListener('submit', () => {
+          const clean = (v) => (v || '').replace(/,/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+          const val = (name) => clean(createForm.querySelector(`[data-field="${name}"]`)?.value);
+          const tags = ['newsletter', 'neroli-welcome'];
+          const name = [val('first'), val('last')].filter(Boolean).join(' ');
+          if (name) tags.push(`name:${name}`);
+          if (val('phone')) tags.push(`phone:${val('phone')}`);
+          if (val('city')) tags.push(`city:${val('city')}`);
+          const tagInput = createForm.querySelector('[data-tags]');
+          if (tagInput) tagInput.value = tags.join(',');
+          const email = createForm.querySelector('[data-field="email"]')?.value.trim();
+          if (email) store.sset('neroli-join-email', email);
+          store.sset('neroli-join-source', 'popup');
+        });
+
+        // Success screen: pre-fill the email on Shopify's sign-in (login_hint) so only the code is needed.
+        const verify = this.querySelector('[data-verify-link]');
+        const email = store.sget('neroli-join-email');
+        store.sremove('neroli-join-email');
+        if (verify && email) {
+          verify.href = `${this.dataset.loginBase}&login_hint=${encodeURIComponent(email)}`;
+          const note = this.querySelector('[data-verify-note]');
+          const out = this.querySelector('[data-verify-email]');
+          if (note && out) { out.textContent = email; note.hidden = false; }
+        }
+
+        // Tabs
+        this.tabs.forEach((tab, i) => {
+          tab.addEventListener('click', () => this.selectTab(tab.dataset.tab, true));
+          tab.addEventListener('keydown', (e) => {
+            const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+            if (!step) return;
+            const next = this.tabs[(i + step + this.tabs.length) % this.tabs.length];
+            this.selectTab(next.dataset.tab, true);
+          });
+        });
+        this.querySelectorAll('[data-tab-switch]').forEach((btn) =>
+          btn.addEventListener('click', () => this.selectTab(btn.dataset.tabSwitch, true))
+        );
+
+        // Openers: footer button (data-open="create"), header account icon (data-neroli-join-open).
+        // Without a tab given, visitors who already joined on this device get "Sign in", others "Create account".
+        this.onOpenClick = (e) => {
+          const trigger = e.target.closest('[data-open], [data-neroli-join-open]');
+          if (!trigger || !this.dialog) return;
+          e.preventDefault();
+          let tab = trigger.dataset.open || trigger.dataset.neroliJoinOpen;
+          if (tab !== 'create' && tab !== 'signin') tab = store.get('neroli-join-joined') ? 'signin' : 'create';
+          this.open(tab);
+        };
+        document.addEventListener('click', this.onOpenClick);
+
+        this.querySelectorAll('[data-copy]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(btn.dataset.copy);
+              btn.textContent = 'Copied';
+              setTimeout(() => (btn.textContent = 'Copy'), 2000);
+            } catch (e) {}
+          });
+        });
+
+        if (!this.dialog) return;
+
+        this.querySelectorAll('[data-close]').forEach((btn) => btn.addEventListener('click', () => this.close()));
+        this.dialog.addEventListener('click', (e) => { if (e.target === this.dialog) this.close(); });
+        this.dialog.addEventListener('cancel', () => store.set('neroli-join-dismissed', '1'));
+
+        if (posted) {
+          store.set('neroli-join-joined', '1');
+          if (store.sget('neroli-join-source') === 'popup') this.open('create');
+          return;
+        }
+
+        // Links ending in #join (create account) or #signin open the popup on that tab.
+        this.onHash = () => {
+          if (location.hash === '#join') this.open('create');
+          if (location.hash === '#signin') this.open('signin');
+        };
+        window.addEventListener('hashchange', this.onHash);
+        if (location.hash === '#join' || location.hash === '#signin') { this.onHash(); return; }
+
+        const inEditor = window.Shopify && Shopify.designMode;
+        if (this.dataset.popup !== 'true' || inEditor || store.get('neroli-join-dismissed') || store.get('neroli-join-joined')) return;
+
+        const delay = Math.max(0, Number(this.dataset.delay) || 0) * 1000;
+        this.timer = setTimeout(() => this.open('create'), delay);
+      }
+
+      disconnectedCallback() {
+        clearTimeout(this.timer);
+        window.removeEventListener('hashchange', this.onHash);
+        document.removeEventListener('click', this.onOpenClick);
+      }
+
+      selectTab(id, focus) {
+        this.tabs.forEach((tab) => {
+          const on = tab.dataset.tab === id;
+          tab.setAttribute('aria-selected', on);
+          tab.tabIndex = on ? 0 : -1;
+          if (on && focus) tab.focus();
+        });
+        this.panels.forEach((panel) => { panel.hidden = panel.dataset.panel !== id; });
+      }
+
+      open(tab) {
+        if (!this.dialog) return;
+        if (tab) this.selectTab(tab, false);
+        if (!this.dialog.open) this.dialog.showModal();
+      }
+
+      close() {
+        store.set('neroli-join-dismissed', '1');
+        this.dialog?.close();
+      }
+    }
+    customElements.define('neroli-join', NeroliJoin);
+  }
+{% endjavascript %}
+
+{% stylesheet %}
+  .neroli-join {
+    display: block;
+  }
+
+  .neroli-join__band {
+    background: var(--nj-bg);
+    color: var(--color-foreground);
+  }
+
+  .neroli-join__band-inner {
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: clamp(48px, 7vw, 88px) clamp(16px, 4vw, 48px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 5vw, 80px);
+    align-items: center;
+  }
+
+  .neroli-join__eyebrow {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-body--family);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(var(--color-foreground-rgb) / 0.6);
+  }
+
+  .neroli-join__heading {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-heading--family);
+    font-size: clamp(1.875rem, 1.4rem + 2vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .neroli-join__text {
+    margin: 0;
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgb(var(--color-foreground-rgb) / 0.8);
+  }
+
+  .neroli-join__band-action {
+    text-align: center;
+  }
+
+  .neroli-join__band-action .neroli-join__button {
+    min-width: 240px;
+  }
+
+  .neroli-join__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    text-align: start;
+  }
+
+  .neroli-join__field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .neroli-join__field--full {
+    grid-column: 1 / -1;
+  }
+
+  .neroli-join__field label {
+    font-family: var(--font-body--family);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: rgb(var(--color-foreground-rgb) / 0.7);
+  }
+
+  .neroli-join__field .neroli-join__input {
+    padding: 0.75rem 0.9rem;
+  }
+
+  .neroli-join__input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    padding: 0.95rem 1.1rem;
+    border: 1px solid rgb(var(--color-foreground-rgb) / 0.25);
+    border-radius: 0;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+  }
+
+  .neroli-join__input:focus {
+    outline: none;
+    border-color: var(--color-foreground);
+  }
+
+  .neroli-join__button {
+    display: inline-block;
+    flex-shrink: 0;
+    padding: 0.95rem 1.75rem;
+    border: 1px solid var(--nj-accent);
+    background: var(--nj-accent);
+    color: #2b2420;
+    font-family: var(--font-body--family);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .neroli-join__button:hover {
+    background: transparent;
+    color: var(--color-foreground);
+  }
+
+  .neroli-join__button--full {
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .neroli-join__fineprint {
+    margin: 0.75rem 0 0;
+    font-family: var(--font-body--family);
+    font-size: 0.75rem;
+    line-height: 1.5;
+    color: rgb(var(--color-foreground-rgb) / 0.55);
+  }
+
+  .neroli-join__error {
+    margin: 0.5rem 0 0;
+    font-size: 0.875rem;
+    color: #b3261e;
+  }
+
+  /* Success */
+  .neroli-join__success {
+    text-align: center;
+  }
+
+  .neroli-join__success-title {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-heading--family);
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  }
+
+  .neroli-join__signin {
+    margin: 1rem 0 0;
+    font-family: var(--font-body--family);
+    font-size: 0.875rem;
+    color: rgb(var(--color-foreground-rgb) / 0.75);
+  }
+
+  .neroli-join__signin a {
+    color: var(--color-foreground);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .neroli-join__success-text {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-body--family);
+    color: rgb(var(--color-foreground-rgb) / 0.8);
+  }
+
+  .neroli-join__code {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 320px;
+    margin: 0 auto 1.25rem;
+    padding: 0.75rem 0.75rem 0.75rem 1.25rem;
+    border: 1px dashed var(--color-foreground);
+    background: var(--color-background);
+  }
+
+  .neroli-join__code-value {
+    font-family: var(--font-body--family);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+  }
+
+  .neroli-join__copy {
+    padding: 0.5rem 0.9rem;
+    border: 1px solid rgb(var(--color-foreground-rgb) / 0.3);
+    background: transparent;
+    color: var(--color-foreground);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* Popup */
+  .neroli-join__dialog {
+    width: min(760px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+    padding: 0;
+    border: 0;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    overflow: auto;
+  }
+
+  .neroli-join__dialog::backdrop {
+    background: rgb(30 22 18 / 0.45);
+  }
+
+  .neroli-join__dialog[open] {
+    animation: nj-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  @keyframes nj-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .neroli-join__dialog-grid {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+  }
+
+  .neroli-join__dialog-media {
+    position: relative;
+    min-height: 100%;
+    background: var(--nj-bg);
+  }
+
+  .neroli-join__dialog-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .neroli-join__dialog-content {
+    position: relative;
+    padding: clamp(40px, 5vw, 56px) clamp(24px, 4vw, 44px);
+    text-align: center;
+  }
+
+  .neroli-join__dialog-content .neroli-join__text {
+    margin-bottom: 1.25rem;
+  }
+
+  .neroli-join__close {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 10px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-foreground);
+    cursor: pointer;
+  }
+
+  .neroli-join__dismiss {
+    margin-top: 0.75rem;
+    padding: 4px;
+    border: 0;
+    background: none;
+    color: rgb(var(--color-foreground-rgb) / 0.6);
+    font-family: var(--font-body--family);
+    font-size: 0.8125rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  @media screen and (max-width: 749px) {
+    .neroli-join__band-inner {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .neroli-join__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .neroli-join__dialog-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .neroli-join__dialog-media {
+      height: 200px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .neroli-join__dialog[open] {
+      animation: none;
+    }
+  }
+
+  /* Tabs */
+  .neroli-join__tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0 0 1.75rem;
+    border-bottom: 1px solid rgb(var(--color-foreground-rgb) / 0.12);
+  }
+
+  .neroli-join__tab {
+    position: relative;
+    padding: 0 4px 14px;
+    border: 0;
+    background: none;
+    color: rgb(var(--color-foreground-rgb) / 0.5);
+    font-family: var(--font-heading--family);
+    font-size: 1.125rem;
+    cursor: pointer;
+    transition: color 0.25s ease;
+  }
+
+  .neroli-join__tab::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--nj-accent);
+    transform: scaleX(0);
+    transition: transform 0.35s ease;
+  }
+
+  .neroli-join__tab[aria-selected='true'] {
+    color: var(--color-foreground);
+  }
+
+  .neroli-join__tab[aria-selected='true']::after {
+    transform: scaleX(1);
+  }
+
+  .neroli-join__tab:focus-visible,
+  .neroli-join__inline:focus-visible,
+  .neroli-join__shop:focus-visible {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 3px;
+  }
+
+  .neroli-join__panel:not([hidden]) {
+    animation: nj-in 0.35s ease;
+  }
+
+  .neroli-join__inline {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-foreground);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  /* Sign in */
+  .neroli-join__shop {
+    display: block;
+    margin-top: 1.25rem;
+    padding: 0.95rem 1rem;
+    border: 1px solid #5a31f4;
+    color: #5a31f4;
+    background: transparent;
+    font-family: var(--font-body--family);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .neroli-join__shop:hover {
+    background: #5a31f4;
+    color: #fff;
+  }
+
+  .neroli-join__shop-note {
+    margin: 0.5rem 0 0;
+    font-family: var(--font-body--family);
+    font-size: 0.75rem;
+    color: rgb(var(--color-foreground-rgb) / 0.55);
+  }
+
+  .neroli-join__divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 1.5rem 0 1.25rem;
+    font-family: var(--font-body--family);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgb(var(--color-foreground-rgb) / 0.5);
+  }
+
+  .neroli-join__divider::before,
+  .neroli-join__divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgb(var(--color-foreground-rgb) / 0.12);
+  }
+
+  .neroli-join__panel .neroli-join__form .neroli-join__field {
+    text-align: start;
+  }
+
+  /* Success */
+  .neroli-join__steps {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+    text-align: start;
+    font-family: var(--font-body--family);
+    font-size: 0.9375rem;
+  }
+
+  .neroli-join__steps li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    color: rgb(var(--color-foreground-rgb) / 0.75);
+  }
+
+  .neroli-join__steps span {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border: 1px solid rgb(var(--color-foreground-rgb) / 0.25);
+    border-radius: 50%;
+    font-size: 0.75rem;
+  }
+
+  .neroli-join__steps li.is-done {
+    color: var(--color-foreground);
+  }
+
+  .neroli-join__steps li.is-done span {
+    border-color: var(--nj-accent);
+    background: var(--nj-accent);
+    color: #2b2420;
+  }
+
+  .neroli-join__verify-note {
+    margin: 0.625rem 0 0;
+    font-family: var(--font-body--family);
+    font-size: 0.8125rem;
+    color: rgb(var(--color-foreground-rgb) / 0.65);
+    overflow-wrap: anywhere;
+  }
+
+  .neroli-join__gift {
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(var(--color-foreground-rgb) / 0.1);
+  }
+
+  .neroli-join__gift-label {
+    margin: 0 0 0.875rem;
+    font-family: var(--font-body--family);
+    font-size: 0.875rem;
+    color: rgb(var(--color-foreground-rgb) / 0.75);
+  }
+
+  .neroli-join__textlink {
+    font-family: var(--font-body--family);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-foreground);
+    text-decoration: none;
+    border-bottom: 1px solid var(--nj-accent);
+    padding-bottom: 2px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Néroli join",
+  "tag": "section",
+  "class": "section-wrapper",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "text", "id": "discount_code", "label": "Welcome discount code", "default": "WELCOME10", "info": "Must match a discount created under Discounts in the Shopify admin." },
+    { "type": "color", "id": "background_color", "label": "Background color", "default": "#F1EFEC" },
+    { "type": "color", "id": "accent_color", "label": "Button color", "default": "#CFA0A0" },
+
+    { "type": "header", "content": "Sign-up text" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Join Néroli" },
+    { "type": "text", "id": "heading", "label": "Footer heading", "default": "10% off your first order" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Create your Néroli account and get 10% off your first order, plus 5% back in store credit on every purchase." },
+    { "type": "text", "id": "button_label", "label": "Sign-up button label", "default": "Create my account" },
+    { "type": "text", "id": "footer_button", "label": "Footer button label", "default": "Join & get 10% off" },
+    { "type": "text", "id": "fineprint", "label": "Small print", "default": "One use per customer. You can unsubscribe at any time." },
+
+    { "type": "header", "content": "After signing up" },
+    { "type": "text", "id": "success_heading", "label": "Heading", "default": "Your Néroli profile is created" },
+    { "type": "text", "id": "success_text", "label": "Text", "default": "One last step: verify your email to activate your account and see your orders." },
+    { "type": "text", "id": "success_button", "label": "Button label", "default": "Shop with my code" },
+    { "type": "url", "id": "shop_link", "label": "Button goes to" },
+
+    { "type": "header", "content": "Sign in tab" },
+    { "type": "text", "id": "signin_heading", "label": "Heading", "default": "Welcome back" },
+    { "type": "text", "id": "signin_text", "label": "Text", "default": "Sign in to see your orders and your Néroli account." },
+    { "type": "text", "id": "shop_label", "label": "Shop button label", "default": "Sign in with Shop & more" },
+    { "type": "text", "id": "shop_note", "label": "Shop button note", "default": "Opens Shopify's secure sign-in page, where you can use Shop or another sign-in option." },
+    { "type": "text", "id": "account_path", "label": "Page after sign-in", "default": "/pages/my-neroli", "info": "Relative link only, e.g. /pages/my-neroli" },
+
+    { "type": "header", "content": "Popup" },
+    { "type": "checkbox", "id": "enable_popup", "label": "Open automatically on first visit", "default": false, "info": "Off: the popup only opens from the account icon, the footer button or links ending in #join / #signin." },
+    { "type": "range", "id": "popup_delay", "label": "Show after", "min": 0, "max": 30, "step": 1, "unit": "s", "default": 6 },
+    { "type": "image_picker", "id": "popup_image", "label": "Popup image" },
+    { "type": "text", "id": "popup_heading", "label": "Popup heading", "default": "A little welcome gift" }
+  ],
+  "presets": [
+    { "name": "Néroli join" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "account": {
+      "type": "neroli-account",
+      "settings": {
+        "panel_color": "#F1EFEC",
+        "accent_color": "#CFA0A0",
+        "eyebrow": "My Néroli",
+        "intro": "Your personal space for orders, rewards and everything Néroli.",
+        "points_heading": "Rewards are coming soon",
+        "points_text": "<p>We're preparing a loyalty program that rewards you for every order. Full details will appear here when it launches.</p>"
+      }
+    }
+  },
+  "order": [
+    "account"
+  ]
+}

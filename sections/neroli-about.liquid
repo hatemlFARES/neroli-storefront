@@ -1,0 +1,494 @@
+{%- comment -%}
+  Néroli "About us" page.
+  Hero → brand statement → founder story → values → photo pair → closing call to action.
+  Values are blocks, so they can be added, removed and reordered in the theme editor.
+{%- endcomment -%}
+
+<div class="neroli-about" style="--na-panel: {{ section.settings.panel_color }}; --na-accent: {{ section.settings.accent_color }};">
+
+  {%- comment -%} Hero {%- endcomment -%}
+  <div class="neroli-about__hero">
+    {%- if section.settings.hero_image != blank -%}
+      {{
+        section.settings.hero_image
+        | image_url: width: 2400
+        | image_tag:
+          widths: '750, 1000, 1400, 1800, 2400',
+          sizes: '100vw',
+          class: 'neroli-about__hero-image',
+          style: 'object-position: 50% 40%;',
+          fetchpriority: 'high',
+          alt: section.settings.hero_image.alt
+      }}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag: 'neroli-about__hero-image' }}
+    {%- endif -%}
+    <div class="neroli-about__hero-overlay"></div>
+    <div class="neroli-about__hero-content">
+      {%- if section.settings.hero_eyebrow != blank -%}
+        <p class="neroli-about__eyebrow neroli-about__eyebrow--light">{{ section.settings.hero_eyebrow }}</p>
+      {%- endif -%}
+      <h1 class="neroli-about__hero-heading">{{ section.settings.hero_heading }}</h1>
+      {%- if section.settings.hero_text != blank -%}
+        <p class="neroli-about__hero-text">{{ section.settings.hero_text }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- comment -%} Brand statement {%- endcomment -%}
+  {%- if section.settings.statement != blank -%}
+    <div class="neroli-about__statement">
+      <span class="neroli-about__sprig" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="20" cy="20" r="3.2"/>
+          <ellipse cx="20" cy="10" rx="3.6" ry="6.5"/>
+          <ellipse cx="20" cy="30" rx="3.6" ry="6.5"/>
+          <ellipse cx="10" cy="20" rx="6.5" ry="3.6"/>
+          <ellipse cx="30" cy="20" rx="6.5" ry="3.6"/>
+        </svg>
+      </span>
+      <div class="neroli-about__statement-text">{{ section.settings.statement }}</div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Founder story {%- endcomment -%}
+  {%- if section.settings.show_story -%}
+  <div class="neroli-about__container">
+    <div class="neroli-about__story">
+      <div class="neroli-about__story-media">
+        {%- if section.settings.story_image != blank -%}
+          {{
+            section.settings.story_image
+            | image_url: width: 1400
+            | image_tag:
+              widths: '500, 750, 1000, 1400',
+              sizes: '(min-width: 750px) 45vw, 100vw',
+              class: 'neroli-about__story-image',
+              loading: 'lazy',
+              alt: section.settings.story_image.alt
+          }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'neroli-about__story-image' }}
+        {%- endif -%}
+      </div>
+      <div class="neroli-about__story-content">
+        {%- if section.settings.story_eyebrow != blank -%}
+          <p class="neroli-about__eyebrow">{{ section.settings.story_eyebrow }}</p>
+        {%- endif -%}
+        <h2 class="neroli-about__heading">{{ section.settings.story_heading }}</h2>
+        <div class="neroli-about__body">{{ section.settings.story_body }}</div>
+        {%- if section.settings.story_signature != blank -%}
+          <p class="neroli-about__signature">{{ section.settings.story_signature }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+  {%- endif -%}
+
+  {%- comment -%} Values {%- endcomment -%}
+  {%- if section.blocks.size > 0 -%}
+    <div class="neroli-about__values-wrap">
+      <div class="neroli-about__container">
+        {%- if section.settings.values_heading != blank -%}
+          <h2 class="neroli-about__heading neroli-about__heading--center">{{ section.settings.values_heading }}</h2>
+        {%- endif -%}
+        <div class="neroli-about__values">
+          {%- for block in section.blocks -%}
+            <div class="neroli-about__value" {{ block.shopify_attributes }}>
+              <span class="neroli-about__value-number">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              <h3 class="neroli-about__value-title">{{ block.settings.title }}</h3>
+              <div class="neroli-about__value-text">{{ block.settings.text }}</div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Photo pair {%- endcomment -%}
+  {%- if section.settings.pair_image_1 != blank or section.settings.pair_image_2 != blank -%}
+    <div class="neroli-about__pair">
+      {%- for i in (1..2) -%}
+        {%- liquid
+          if i == 1
+            assign pair_img = section.settings.pair_image_1
+          else
+            assign pair_img = section.settings.pair_image_2
+          endif
+        -%}
+        {%- if pair_img != blank -%}
+          {{
+            pair_img
+            | image_url: width: 1400
+            | image_tag:
+              widths: '500, 750, 1000, 1400',
+              sizes: '(min-width: 750px) 50vw, 100vw',
+              class: 'neroli-about__pair-image',
+              loading: 'lazy',
+              alt: pair_img.alt
+          }}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Closing call to action {%- endcomment -%}
+  <div class="neroli-about__cta">
+    <h2 class="neroli-about__heading neroli-about__heading--center">{{ section.settings.cta_heading }}</h2>
+    {%- if section.settings.cta_text != blank -%}
+      <p class="neroli-about__cta-text">{{ section.settings.cta_text }}</p>
+    {%- endif -%}
+    {%- if section.settings.cta_label != blank -%}
+      <a class="neroli-about__button" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">
+        {{ section.settings.cta_label }}
+      </a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .neroli-about {
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .neroli-about__container {
+    max-width: 1300px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 48px);
+  }
+
+  .neroli-about__eyebrow {
+    margin: 0 0 1rem;
+    font-family: var(--font-body--family);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgb(var(--color-foreground-rgb) / 0.65);
+  }
+
+  .neroli-about__eyebrow--light {
+    color: rgb(255 255 255 / 0.9);
+  }
+
+  .neroli-about__heading {
+    margin: 0 0 1.5rem;
+    font-family: var(--font-heading--family);
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  .neroli-about__heading--center {
+    text-align: center;
+  }
+
+  .neroli-about__body {
+    font-family: var(--font-body--family);
+    font-size: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
+    line-height: 1.8;
+    color: rgb(var(--color-foreground-rgb) / 0.85);
+  }
+
+  .neroli-about__body p {
+    margin: 0 0 1.1em;
+  }
+
+  .neroli-about__body p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Hero */
+  .neroli-about__hero {
+    position: relative;
+    min-height: clamp(460px, 78vh, 820px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .neroli-about__hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .neroli-about__hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(30 22 18 / 0.6) 0%, rgb(30 22 18 / 0.15) 50%, rgb(30 22 18 / 0) 75%);
+  }
+
+  .neroli-about__hero-content {
+    position: relative;
+    max-width: 760px;
+    padding: 0 24px clamp(48px, 9vh, 96px);
+    text-align: center;
+    color: #fff;
+  }
+
+  .neroli-about__hero-heading {
+    margin: 0;
+    font-family: var(--font-heading--family);
+    font-size: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1;
+    color: #fff;
+  }
+
+  .neroli-about__hero-text {
+    margin: 1.25rem auto 0;
+    max-width: 34em;
+    font-family: var(--font-body--family);
+    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
+    line-height: 1.6;
+    color: rgb(255 255 255 / 0.92);
+  }
+
+  /* Statement */
+  .neroli-about__statement {
+    max-width: 920px;
+    margin-inline: auto;
+    padding: clamp(64px, 10vw, 128px) clamp(16px, 4vw, 48px);
+    text-align: center;
+  }
+
+  .neroli-about__sprig {
+    display: inline-block;
+    margin-bottom: 1.75rem;
+    color: var(--na-accent);
+  }
+
+  .neroli-about__statement-text {
+    font-family: var(--font-heading--family);
+    font-size: clamp(1.5rem, 1.1rem + 1.7vw, 2.375rem);
+    line-height: 1.4;
+  }
+
+  .neroli-about__statement-text p {
+    margin: 0;
+  }
+
+  /* Story */
+  .neroli-about__story {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+    padding-bottom: clamp(64px, 10vw, 128px);
+  }
+
+  .neroli-about__story-media {
+    position: relative;
+  }
+
+  .neroli-about__story-media::before {
+    content: '';
+    position: absolute;
+    inset: 24px -24px -24px 24px;
+    background: var(--na-panel);
+    z-index: 0;
+  }
+
+  .neroli-about__story-image {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .neroli-about__story-content {
+    max-width: 540px;
+  }
+
+  .neroli-about__signature {
+    margin: 2rem 0 0;
+    font-family: var(--font-heading--family);
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--na-accent);
+  }
+
+  /* Values */
+  .neroli-about__values-wrap {
+    background: var(--na-panel);
+    padding-block: clamp(64px, 9vw, 112px);
+  }
+
+  .neroli-about__values {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: clamp(32px, 4vw, 64px);
+    margin-top: clamp(16px, 3vw, 40px);
+  }
+
+  .neroli-about__value {
+    text-align: center;
+    padding-inline: 8px;
+  }
+
+  .neroli-about__value-number {
+    display: block;
+    margin-bottom: 1rem;
+    font-family: var(--font-heading--family);
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    color: var(--na-accent);
+  }
+
+  .neroli-about__value-number::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    margin: 0.875rem auto 0;
+    background: currentColor;
+  }
+
+  .neroli-about__value-title {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-heading--family);
+    font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.625rem);
+    font-weight: 400;
+  }
+
+  .neroli-about__value-text {
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgb(var(--color-foreground-rgb) / 0.8);
+  }
+
+  .neroli-about__value-text p {
+    margin: 0;
+  }
+
+  /* Photo pair */
+  .neroli-about__pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .neroli-about__pair-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+
+  /* Call to action */
+  .neroli-about__cta {
+    max-width: 720px;
+    margin-inline: auto;
+    padding: clamp(72px, 10vw, 128px) clamp(16px, 4vw, 48px);
+    text-align: center;
+  }
+
+  .neroli-about__cta-text {
+    margin: 0 0 2rem;
+    font-family: var(--font-body--family);
+    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+    line-height: 1.7;
+    color: rgb(var(--color-foreground-rgb) / 0.8);
+  }
+
+  .neroli-about__button {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: var(--na-accent);
+    border: 1px solid var(--na-accent);
+    color: #2b2420;
+    font-family: var(--font-body--family);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .neroli-about__button:hover {
+    background: transparent;
+    color: var(--color-foreground);
+  }
+
+  @media screen and (max-width: 749px) {
+    .neroli-about__story {
+      grid-template-columns: 1fr;
+    }
+
+    .neroli-about__story-media {
+      margin-right: 24px;
+    }
+
+    .neroli-about__story-content {
+      max-width: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Néroli about page",
+  "tag": "section",
+  "class": "section-wrapper",
+  "settings": [
+    { "type": "color", "id": "panel_color", "label": "Panel color", "default": "#F1EFEC" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#CFA0A0" },
+
+    { "type": "header", "content": "Hero" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
+    { "type": "text", "id": "hero_eyebrow", "label": "Eyebrow", "default": "Our story" },
+    { "type": "text", "id": "hero_heading", "label": "Heading", "default": "Rest, beautifully." },
+    { "type": "textarea", "id": "hero_text", "label": "Text" },
+
+    { "type": "header", "content": "Brand statement" },
+    { "type": "richtext", "id": "statement", "label": "Statement" },
+
+    { "type": "header", "content": "Founder story" },
+    { "type": "checkbox", "id": "show_story", "label": "Show founder story", "default": true },
+    { "type": "image_picker", "id": "story_image", "label": "Image" },
+    { "type": "text", "id": "story_eyebrow", "label": "Eyebrow", "default": "How it began" },
+    { "type": "text", "id": "story_heading", "label": "Heading", "default": "Born from a quiet dream" },
+    { "type": "richtext", "id": "story_body", "label": "Text" },
+    { "type": "text", "id": "story_signature", "label": "Signature" },
+
+    { "type": "header", "content": "Values" },
+    { "type": "text", "id": "values_heading", "label": "Heading", "default": "What we believe in" },
+
+    { "type": "header", "content": "Photo pair" },
+    { "type": "image_picker", "id": "pair_image_1", "label": "Left image" },
+    { "type": "image_picker", "id": "pair_image_2", "label": "Right image" },
+
+    { "type": "header", "content": "Call to action" },
+    { "type": "text", "id": "cta_heading", "label": "Heading", "default": "Made for beautiful nights" },
+    { "type": "textarea", "id": "cta_text", "label": "Text" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop the collection" },
+    { "type": "url", "id": "cta_link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Value" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Néroli about page",
+      "category": "Storytelling"
+    }
+  ]
+}
+{% endschema %}

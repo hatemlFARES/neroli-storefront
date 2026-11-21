@@ -82,6 +82,27 @@
         assign account_actions_style = '--header-actions-font-family: ' | append: font_family_safe | append: '; --header-actions-font-weight: ' | append: font_obj.weight | append: ';'
       endif
     %}
+    {%- comment -%}
+      Néroli: signed-out visitors get the Néroli sign-up popup (sections/neroli-join.liquid),
+      which links on to Shopify's sign-in (incl. Shop). Signed-in customers keep Shopify's account menu.
+    {%- endcomment -%}
+    {%- unless customer -%}
+      <div class="account-button header-actions__action{% if display_style == 'text' %} account-button--text{% endif %}">
+        <a
+          href="{{ routes.account_login_url }}"
+          class="neroli-account-link"
+          data-neroli-join-open
+          aria-label="Create an account or sign in"
+        >
+          <span class="account-button__text header-actions__text-style {% if display_style == 'icon' %}hidden{% else %}mobile:hidden{% endif %}">
+            {{- 'content.account_title' | t -}}
+          </span>
+          <span class="{% if display_style != 'icon' %}desktop:hidden{% endif %}" aria-hidden="true">
+            {{- account_icon -}}
+          </span>
+        </a>
+      </div>
+    {%- else -%}
     <div
       class="account-button header-actions__action{% if display_style == 'text' %} account-button--text{% endif %} color-custom-popover"
     >
@@ -111,6 +132,7 @@
         {% endif %}
       </shopify-account>
     </div>
+    {%- endunless -%}
   {% endif %}
 
   {% if settings.cart_type == 'drawer' and template.name != 'cart' %}
@@ -172,6 +194,13 @@
     color: var(--color-account-icon);
     transition: color var(--header-content-transition-timing);
     -webkit-font-smoothing: antialiased;
+  }
+
+  .neroli-account-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-account-icon);
+    text-decoration: none;
   }
 
   shopify-account {

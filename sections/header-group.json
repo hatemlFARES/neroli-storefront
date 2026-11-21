@@ -70,7 +70,8 @@
         "enable_transparent_header_home": true,
         "text_color_transparent_home": "#FBF6F1",
         "enable_transparent_header_product": false,
-        "enable_transparent_header_collection": false
+        "enable_transparent_header_collection": false,
+        "customer_account_menu": "neroli-account-menu"
       }
     }
   },
