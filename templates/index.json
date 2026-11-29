@@ -14,77 +14,88 @@
       "blocks": {
         "text_YLPk4p": {
           "type": "text",
-          "name": "t:names.heading",
+          "name": "Headline left",
           "settings": {
-            "text": "<p>Made for Beautiful Nights</p>",
-            "text_color": "{{ settings.color_palette.background }}",
+            "text": "<p>Your<br>Nights</p>",
+            "text_color": "#2B2420",
             "width": "fit-content",
-            "max_width": "narrow",
-            "alignment": "center",
-            "type_preset": "h1",
-            "font": "var(--font-heading--family)",
-            "line_height": "display-tight",
+            "max_width": "none",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-accent--family)",
+            "line_height": "normal",
             "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
+            "case": "uppercase",
+            "wrap": "nowrap",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 80,
+            "padding-inline-end": 0,
+            "font_size": "2.5rem"
+          },
+          "blocks": {}
+        },
+        "text_right01": {
+          "type": "text",
+          "name": "Headline right",
+          "settings": {
+            "text": "<p>Deserve<br>Better</p>",
+            "text_color": "#2B2420",
+            "width": "fit-content",
+            "max_width": "none",
+            "alignment": "right",
+            "type_preset": "custom",
+            "font": "var(--font-accent--family)",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "uppercase",
+            "wrap": "nowrap",
             "background": false,
             "background_color": "#00000026",
             "corner_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "padding-inline-end": 80,
+            "font_size": "2.5rem"
           },
           "blocks": {}
         },
-        "text_subhead01": {
-          "type": "text",
-          "name": "t:names.text",
-          "settings": {
-            "text": "<p>Crafted from real, breathable fabrics — never polyester — for sleepwear that feels as good as it looks.</p>",
-            "text_color": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "max_width": "narrow",
-            "alignment": "center",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "line_height": "body-loose",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 8,
-            "padding-block-end": 24,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "button_H9gpTf": {
+        "button_shop01": {
           "type": "button",
           "name": "t:names.button",
           "settings": {
-            "label": "Shop New Arrivals",
+            "label": "SHOP NOW",
             "link": "shopify://collections/all",
             "open_in_new_tab": false,
             "style_class": "button-custom",
-            "custom_button_background": "#CFA0A0",
-            "custom_button_text": "#2B2420",
-            "custom_button_border": "#CFA0A0",
+            "custom_button_background": "#2B2420",
+            "custom_button_text": "#F1EFEC",
+            "custom_button_border": "#2B2420",
             "width": "fit-content",
             "custom_width": 100,
             "width_mobile": "fit-content",
             "custom_width_mobile": 100
           },
           "blocks": {}
+        },
+        "custom_styles01": {
+          "type": "custom-liquid",
+          "name": "Hero styles (code)",
+          "settings": {
+            "custom_liquid": "{%- assign s = '#shopify-section-' | append: section.id -%}\n<style>\n  {{ s }} .hero__content-wrapper > div:has(> style) { display: none; }\n  {{ s }} .text-block { letter-spacing: .32em; font-weight: 300; }\n  {{ s }} .text-block--text_YLPk4p,\n  {{ s }} .text-block--text_right01,\n  {{ s }} .hero__content-wrapper > .button-custom { animation: move-and-fade 1.6s cubic-bezier(.22,.61,.36,1) both; }\n  {{ s }} .text-block--text_YLPk4p { --start-x: -28px; animation-delay: .6s; }\n  {{ s }} .text-block--text_right01 { --start-x: 28px; animation-delay: 1s; }\n  {{ s }} .hero__content-wrapper > .button-custom {\n    position: absolute; bottom: 40px; inset-inline: 0; margin-inline: auto; width: fit-content;\n    --start-y: 16px; animation-delay: 1.4s;\n    font-family: var(--font-accent--family); font-weight: 300; letter-spacing: .3em;\n  }\n  @media (prefers-reduced-motion: reduce) {\n    {{ s }} .hero__content-wrapper > * { animation: none !important; }\n  }\n  @media screen and (max-width: 749px) {\n    {{ s }} .hero__content-wrapper { justify-content: space-between; }\n    {{ s }} .text-block { padding-inline: 24px; }\n    {{ s }} .text-block--text_right01 { margin-bottom: 80px; }\n  }\n</style>"
+          },
+          "blocks": {}
         }
       },
       "block_order": [
         "text_YLPk4p",
-        "text_subhead01",
-        "button_H9gpTf"
+        "text_right01",
+        "button_shop01",
+        "custom_styles01"
       ],
       "name": "t:names.hero",
       "settings": {
@@ -96,26 +107,27 @@
         "media_type_1_mobile": "image",
         "media_type_2_mobile": "image",
         "open_in_new_tab": false,
-        "content_direction": "column",
+        "content_direction": "row",
         "vertical_on_mobile": true,
         "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
+        "vertical_alignment": "center",
+        "align_baseline": false,
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 12,
+        "gap": 24,
         "section_width": "full-width",
         "section_height": "full-screen",
         "section_height_custom": 50,
         "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": true,
-        "overlay_color": "#2B242040",
-        "overlay_style": "gradient",
+        "toggle_overlay": false,
+        "overlay_color": "#2B24201F",
+        "overlay_style": "solid",
         "gradient_direction": "to bottom",
         "blurred_reflection": false,
         "reflection_opacity": 75,
-        "padding-block-start": 0,
-        "padding-block-end": 72
+        "padding-block-start": 48,
+        "padding-block-end": 48,
+        "link": "shopify://collections/all"
       }
     },
     "fabric_story_section": {
@@ -208,85 +220,11 @@
         "layout": "grid",
         "tiles_per_view": 4
       }
-    },
-    "lookbook_gallery_section": {
-      "type": "lookbook-gallery",
-      "name": "Lookbook gallery",
-      "blocks": {
-        "bed_a": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/neroli-gallery-2.jpg",
-            "new_row": true,
-            "focus_x": 50,
-            "focus_y": 50
-          }
-        },
-        "bed_b": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/neroli-gallery-8.jpg",
-            "new_row": false,
-            "focus_x": 50,
-            "focus_y": 50
-          }
-        },
-        "picnic_a": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/neroli-gallery-7.jpg",
-            "new_row": true,
-            "focus_x": 50,
-            "focus_y": 50
-          }
-        },
-        "picnic_b": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/neroli-gallery-3.jpg",
-            "new_row": false,
-            "focus_x": 50,
-            "focus_y": 50
-          }
-        },
-        "chair": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/neroli-gallery-4.jpg",
-            "new_row": true,
-            "focus_x": 50,
-            "focus_y": 50
-          }
-        },
-        "kitchen": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/neroli-gallery-9.jpg",
-            "new_row": false,
-            "focus_x": 50,
-            "focus_y": 50
-          }
-        }
-      },
-      "block_order": [
-        "bed_a",
-        "bed_b",
-        "picnic_a",
-        "picnic_b",
-        "chair",
-        "kitchen"
-      ],
-      "settings": {
-        "heading": "",
-        "padding_top": 0,
-        "padding_bottom": 0
-      }
     }
   },
   "order": [
     "hero_jVaWmY",
     "pajama_showcase_section",
-    "fabric_story_section",
-    "lookbook_gallery_section"
+    "fabric_story_section"
   ]
 }
