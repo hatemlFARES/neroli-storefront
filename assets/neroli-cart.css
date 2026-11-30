@@ -1,0 +1,83 @@
+/* Néroli — cart suggestions (drawer) */
+
+.n-upsell {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--n-border, #DEDBD8);
+  font-family: var(--n-sans, var(--font-body--family));
+  text-align: start;
+}
+
+.n-upsell__title {
+  margin: 0 0 14px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--n-ink-soft, currentColor);
+}
+
+.n-upsell__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.n-upsell__link {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  color: var(--n-ink, currentColor);
+  text-decoration: none;
+}
+
+.n-upsell__img {
+  display: block;
+  width: 56px;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: var(--n-cloud, #E8E7E9);
+}
+
+.n-upsell__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.n-upsell__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.n-upsell__name {
+  font-family: var(--n-serif, var(--font-heading--family));
+  font-size: 16px;
+  line-height: 1.2;
+  text-transform: capitalize;
+}
+
+.n-upsell__color {
+  font-size: 12px;
+  color: var(--n-ink-soft, currentColor);
+}
+
+.n-upsell__price { font-size: 13px; }
+
+.n-upsell__cta {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+}
+
+.n-upsell__link:hover .n-upsell__name { text-decoration: underline; text-underline-offset: 3px; }
+.n-upsell__link:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }

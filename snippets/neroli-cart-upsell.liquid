@@ -1,0 +1,58 @@
+{%- doc -%}
+  Compact product suggestions for the cart drawer. Shows available products that are
+  not already in the cart, linking to the product page (each set needs a size first).
+
+  @param {number} [limit] - How many products to suggest (default 3)
+  @param {string} [title] - Small heading above the list
+{%- enddoc -%}
+
+{%- liquid
+  assign limit = limit | default: 3
+  assign in_cart = cart.items | map: 'product_id' | join: ','
+  assign in_cart = ',' | append: in_cart | append: ','
+  assign shown = 0
+-%}
+
+{%- capture suggestions -%}
+  {%- for p in collections.all.products -%}
+    {%- liquid
+      if shown >= limit
+        break
+      endif
+      assign key = ',' | append: p.id | append: ','
+      if in_cart contains key or p.available == false
+        continue
+      endif
+      assign shown = shown | plus: 1
+      assign normalized = p.title | replace: ' – ', ' - ' | replace: ' — ', ' - '
+      assign base_name = normalized | split: ' - ' | first | strip | downcase
+      capture color_name
+        render 'neroli-color-name', product: p
+      endcapture
+      assign color_name = color_name | strip
+    -%}
+    <li class="n-upsell__item">
+      <a class="n-upsell__link" href="{{ p.url }}">
+        <span class="n-upsell__img">
+          {%- if p.featured_image -%}
+            {{ p.featured_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: '' }}
+          {%- endif -%}
+        </span>
+        <span class="n-upsell__info">
+          <span class="n-upsell__name">{{ base_name }}</span>
+          {%- if color_name != blank -%}<span class="n-upsell__color">{{ color_name }}</span>{%- endif -%}
+          <span class="n-upsell__price">{%- if p.price_varies -%}From {% endif -%}{{ p.price | money }}</span>
+        </span>
+        <span class="n-upsell__cta">View</span>
+      </a>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if suggestions != blank -%}
+  {{ 'neroli-cart.css' | asset_url | stylesheet_tag }}
+  <div class="n-upsell">
+    <p class="n-upsell__title">{{ title | default: 'You may also love' }}</p>
+    <ul class="n-upsell__list" role="list">{{ suggestions }}</ul>
+  </div>
+{%- endif -%}
