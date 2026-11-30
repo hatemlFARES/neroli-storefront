@@ -1,0 +1,33 @@
+<section class="n-section n-footer" style="--n-pad-top: clamp(48px, 6vw, 88px);">
+  <div class="n-wrap">
+    <div class="n-footer__top">
+      {%- if section.settings.signoff != blank -%}
+        <p class="n-footer__sign">{{ section.settings.signoff }}</p>
+      {%- endif -%}
+      {%- assign menu = linklists[section.settings.menu] -%}
+      {%- if menu.links.size > 0 -%}
+        <nav aria-label="{{ menu.title | escape }}">
+          <ul class="n-footer__menu" role="list">
+            {%- for link in menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </div>
+  </div>
+  <p class="n-footer__mark" aria-hidden="true">{{ section.settings.wordmark }}</p>
+</section>
+
+{% schema %}
+{
+  "name": "Néroli footer wordmark",
+  "tag": "div",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" },
+    { "type": "text", "id": "signoff", "label": "Sign-off", "default": "good night, darling." },
+    { "type": "text", "id": "wordmark", "label": "Wordmark", "default": "néroli" }
+  ],
+  "presets": [{ "name": "Néroli footer wordmark" }]
+}
+{% endschema %}

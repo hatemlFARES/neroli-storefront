@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "about": {
+      "type": "neroli-about",
+      "blocks": {
+        "value_neroli": {
+          "type": "value",
+          "settings": {
+            "title": "The calm of neroli",
+            "text": "<p>Our name comes from neroli oil, known for its soothing, calming scent. Every piece is designed to bring that same sense of ease into your evenings.</p>"
+          }
+        },
+        "value_fabric": {
+          "type": "value",
+          "settings": {
+            "title": "Fabrics you can feel",
+            "text": "<p>Soft, breathable fabrics chosen with care, and never polyester. Gentle on your skin from the last moment of the night to the first stretch of morning.</p>"
+          }
+        },
+        "value_timeless": {
+          "type": "value",
+          "settings": {
+            "title": "Timeless by design",
+            "text": "<p>Delicate details and simple lines make pieces that feel cozy, effortless and beautiful, season after season.</p>"
+          }
+        }
+      },
+      "block_order": ["value_neroli", "value_fabric", "value_timeless"],
+      "settings": {
+        "panel_color": "#F1EFEC",
+        "accent_color": "#CFA0A0",
+        "hero_image": "shopify://shop_images/neroli-gallery-3.jpg",
+        "hero_eyebrow": "Our story",
+        "hero_heading": "Rest, beautifully.",
+        "hero_text": "Sleepwear made to help you slow down and enjoy the peaceful moments at home.",
+        "statement": "<p>Néroli is a sleepwear brand inspired by the calming essence of neroli oil. We combine elegance, comfort and softness in pieces that feel timeless, cozy and effortlessly beautiful.</p>",
+        "show_story": false,
+        "story_image": "shopify://shop_images/neroli-founder-portrait.jpg",
+        "story_eyebrow": "How it began",
+        "story_heading": "Born from a quiet dream",
+        "story_body": "<p>Néroli was born from a passion for creating sleepwear that feels both comforting and inspiring.</p><p>Our founder pictured a brand that brings serenity into everyday life, through thoughtful design, soft fabrics and an aesthetic of calm and simplicity.</p><p>What started as a personal dream grew into a brand dedicated to helping others embrace rest and relaxation, in style.</p>",
+        "story_signature": "With love, Néroli",
+        "values_heading": "What we believe in",
+        "pair_image_1": "shopify://shop_images/neroli-gallery-5.jpg",
+        "pair_image_2": "shopify://shop_images/neroli-gallery-6.jpg",
+        "cta_heading": "Made for beautiful nights",
+        "cta_text": "Discover pieces made to be lived in, from slow mornings to quiet evenings.",
+        "cta_label": "Shop the collection",
+        "cta_link": "shopify://collections/all"
+      }
+    }
+  },
+  "order": ["about"]
+}

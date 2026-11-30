@@ -1,0 +1,93 @@
+<section class="n-section n-intro n-section--{{ section.settings.background }}">
+  <div class="n-wrap">
+    <div class="n-intro__inner">
+      {%- if section.settings.mark != blank -%}
+        {{
+          section.settings.mark
+          | image_url: width: 120
+          | image_tag: class: 'n-intro__mark', loading: 'lazy', alt: ''
+        }}
+      {%- endif -%}
+      {%- if section.settings.label != blank -%}
+        <p class="n-label" data-n-reveal>{{ section.settings.label }}</p>
+      {%- endif -%}
+      <h2 class="n-heading" data-n-reveal style="--n-delay: 80ms;">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="n-body" data-n-reveal style="--n-delay: 140ms;">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.link_label != blank -%}
+        <div class="n-actions" data-n-reveal style="--n-delay: 200ms;">
+          <a class="n-link" href="{{ section.settings.link_url | default: routes.all_products_collection_url }}">{{ section.settings.link_label }}</a>
+        </div>
+      {%- endif -%}
+      {%- if section.settings.show_rule -%}
+        <span class="n-rule" aria-hidden="true"></span>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .n-intro { text-align: center; }
+
+  .n-intro__inner {
+    max-width: 46rem;
+    margin-inline: auto;
+  }
+
+  .n-intro .n-body {
+    margin-inline: auto;
+    max-width: 38em;
+  }
+
+  .n-intro .n-actions { justify-content: center; }
+
+  .n-intro__mark {
+    display: block;
+    width: 40px;
+    height: auto;
+    margin: 0 auto 18px;
+  }
+
+  .n-rule {
+    display: block;
+    width: 56px;
+    height: 1px;
+    margin: var(--n-head-gap) auto 0;
+    background: var(--n-ink);
+    opacity: 0.4;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Néroli statement",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "cotton", "label": "Cotton white" },
+        { "value": "white", "label": "Pure white" },
+        { "value": "vanilla", "label": "Vanilla milk" }
+      ],
+      "default": "cotton"
+    },
+    { "type": "image_picker", "id": "mark", "label": "Brand mark (optional)" },
+    { "type": "text", "id": "label", "label": "Label", "default": "The Néroli philosophy" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Comfort, beautifully considered." },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>For slow mornings, quiet evenings and the moments that are entirely yours. Thoughtfully designed pieces that make the everyday feel a little more special.</p>"
+    },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link_url", "label": "Link" },
+    { "type": "checkbox", "id": "show_rule", "label": "Show fine line", "default": true }
+  ],
+  "presets": [{ "name": "Néroli statement" }]
+}
+{% endschema %}

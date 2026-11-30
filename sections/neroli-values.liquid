@@ -1,0 +1,92 @@
+<section class="n-section n-values n-section--{{ section.settings.background }}">
+  <div class="n-wrap">
+    {%- if section.settings.heading != blank or section.settings.label != blank -%}
+      <div class="n-values__head">
+        {%- if section.settings.label != blank -%}
+          <p class="n-label" data-n-reveal>{{ section.settings.label }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="n-heading" data-n-reveal style="--n-delay: 80ms;">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="n-values__grid">
+      {%- for block in section.blocks -%}
+        <div class="n-value" data-n-reveal style="--n-delay: {{ forloop.index0 | times: 100 }}ms;" {{ block.shopify_attributes }}>
+          <h3 class="n-value__title">{{ block.settings.title }}</h3>
+          {%- if block.settings.text != blank -%}
+            <div class="n-body">{{ block.settings.text }}</div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .n-values__head {
+    text-align: center;
+    margin-bottom: var(--n-head-gap);
+  }
+
+  .n-values__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px var(--n-col-gap);
+  }
+
+  @media screen and (min-width: 750px) {
+    .n-values__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--n-col-gap) clamp(24px, 3vw, 48px); }
+  }
+
+  .n-value {
+    padding-top: 18px;
+    border-top: 1px solid var(--n-border);
+  }
+
+  .n-value__title {
+    margin: 0;
+    font-family: var(--n-serif);
+    font-weight: var(--n-serif-weight);
+    font-size: var(--n-fs-h3);
+    line-height: 1.15;
+    color: var(--n-ink);
+  }
+
+  .n-value .n-body { max-width: 30em; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Néroli values",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "vanilla", "label": "Vanilla milk" },
+        { "value": "cotton", "label": "Cotton white" },
+        { "value": "white", "label": "Pure white" }
+      ],
+      "default": "vanilla"
+    },
+    { "type": "text", "id": "label", "label": "Label" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What we believe in." }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Value" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Néroli values" }]
+}
+{% endschema %}

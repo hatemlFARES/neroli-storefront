@@ -1,0 +1,56 @@
+{%- assign mobile = section.settings.image_mobile | default: section.settings.image -%}
+
+<section class="n-section n-interlude" aria-label="{{ section.settings.heading | strip_html | escape }}">
+  <div class="n-media">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 2400
+        | image_tag:
+          widths: '1000, 1400, 1800, 2400',
+          sizes: '100vw',
+          class: 'n-interlude__img--desktop',
+          loading: 'lazy',
+          alt: section.settings.image.alt
+      }}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'n-interlude__img--desktop' }}
+    {%- endif -%}
+    {%- if mobile != blank -%}
+      {{
+        mobile
+        | image_url: width: 1200
+        | image_tag:
+          widths: '600, 900, 1200',
+          sizes: '100vw',
+          class: 'n-interlude__img--mobile',
+          loading: 'lazy',
+          alt: mobile.alt
+      }}
+    {%- endif -%}
+  </div>
+
+  <div class="n-interlude__text">
+    <h2 class="n-heading" data-n-reveal>{{ section.settings.heading }}</h2>
+    {%- if section.settings.link_label != blank -%}
+      <a class="n-link" data-n-reveal style="--n-delay: 120ms;" href="{{ section.settings.link_url | default: routes.all_products_collection_url }}">
+        {{- section.settings.link_label -}}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Néroli interlude",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Desktop image (landscape)" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (portrait)" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Make time for softer moments." },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link_url", "label": "Link" }
+  ],
+  "presets": [{ "name": "Néroli interlude" }]
+}
+{% endschema %}

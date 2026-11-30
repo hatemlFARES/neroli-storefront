@@ -1,0 +1,157 @@
+{%- liquid
+  assign products = section.settings.products
+  if products == blank and section.settings.collection != blank
+    assign products = section.settings.collection.products
+  endif
+  assign siblings_pool = collections.all.products
+-%}
+
+<section class="n-section n-favs n-section--{{ section.settings.background }}">
+  <div class="n-wrap">
+    <div class="n-head">
+      <div>
+        {%- if section.settings.label != blank -%}
+          <p class="n-label" data-n-reveal>{{ section.settings.label }}</p>
+        {%- endif -%}
+        <h2 class="n-heading" data-n-reveal style="--n-delay: 80ms;">{{ section.settings.heading }}</h2>
+      </div>
+      {%- if section.settings.link_label != blank -%}
+        <a class="n-link" href="{{ section.settings.link_url | default: routes.all_products_collection_url }}">
+          {{- section.settings.link_label -}}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <ul class="n-products" role="list">
+      {%- for product in products limit: section.settings.limit -%}
+        {%- liquid
+          assign normalized = product.title | replace: ' – ', ' - ' | replace: ' — ', ' - '
+          assign base_name = normalized | split: ' - ' | first | strip
+          capture color_name
+            render 'neroli-color-name', product: product
+          endcapture
+          assign color_name = color_name | strip
+          assign primary = product.featured_media.preview_image
+          assign hover = product.media[1].preview_image
+          assign loading = 'lazy'
+          if forloop.index <= 2
+            assign loading = 'eager'
+          endif
+        -%}
+        <li class="n-card" data-n-reveal style="--n-delay: {{ forloop.index0 | modulo: 4 | times: 90 }}ms;">
+          <a class="n-card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+            {%- unless product.available -%}
+              <span class="n-card__badge">Sold out</span>
+            {%- endunless -%}
+            {%- if primary -%}
+              {{
+                primary
+                | image_url: width: 1000
+                | image_tag:
+                  widths: '360, 540, 720, 1000',
+                  sizes: '(min-width: 990px) 24vw, 48vw',
+                  class: 'n-card__img',
+                  loading: loading,
+                  alt: ''
+              }}
+              {%- if hover -%}
+                {{
+                  hover
+                  | image_url: width: 1000
+                  | image_tag:
+                    widths: '360, 540, 720, 1000',
+                    sizes: '(min-width: 990px) 24vw, 48vw',
+                    class: 'n-card__img n-card__img--hover',
+                    loading: 'lazy',
+                    alt: ''
+                }}
+              {%- endif -%}
+            {%- else -%}
+              {{ 'apparel-1' | placeholder_svg_tag: 'n-card__img' }}
+            {%- endif -%}
+          </a>
+
+          <div class="n-card__info">
+            <h3 class="n-card__title">
+              <a href="{{ product.url }}">{{ base_name | downcase }}</a>
+            </h3>
+            <span class="n-card__price">
+              {%- if product.compare_at_price > product.price -%}
+                <s>{{ product.compare_at_price | money }}</s>
+              {%- endif -%}
+              {%- if product.price_varies -%}From {% endif -%}
+              {{- product.price | money -}}
+            </span>
+            {%- if color_name != blank -%}
+              <span class="n-card__color">{{ color_name }}</span>
+            {%- endif -%}
+
+            {%- liquid
+              assign sibling_count = 0
+              for other in siblings_pool
+                assign other_norm = other.title | replace: ' – ', ' - ' | replace: ' — ', ' - '
+                assign other_base = other_norm | split: ' - ' | first | strip | downcase
+                assign this_base = base_name | downcase
+                if other_base == this_base
+                  assign sibling_count = sibling_count | plus: 1
+                endif
+              endfor
+            -%}
+            {%- if sibling_count > 1 -%}
+              <div class="n-card__swatches">
+                {%- for other in siblings_pool -%}
+                  {%- liquid
+                    assign other_norm = other.title | replace: ' – ', ' - ' | replace: ' — ', ' - '
+                    assign other_base = other_norm | split: ' - ' | first | strip | downcase
+                    assign this_base = base_name | downcase
+                  -%}
+                  {%- if other_base == this_base -%}
+                    {%- capture other_color -%}{%- render 'neroli-color-name', product: other -%}{%- endcapture -%}
+                    <a
+                      class="n-card__swatch{% if other.id == product.id %} is-current{% endif %}"
+                      href="{{ other.url }}"
+                      title="{{ other_color | strip | default: other.title | escape }}"
+                      aria-label="{{ other_color | strip | default: other.title | escape }}"
+                      {% if other.id == product.id %}aria-current="true"{% endif %}
+                    >
+                      {%- if other.featured_image -%}
+                        {{ other.featured_image | image_url: width: 80, height: 80, crop: 'center' | image_tag: loading: 'lazy', alt: '' }}
+                      {%- endif -%}
+                    </a>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Néroli favourites",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "white", "label": "Pure white" },
+        { "value": "cotton", "label": "Cotton white" }
+      ],
+      "default": "white"
+    },
+    { "type": "text", "id": "label", "label": "Label", "default": "The Néroli favorites" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The pieces you come back to." },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 8 },
+    { "type": "collection", "id": "collection", "label": "Or a collection", "info": "Used when no products are picked." },
+    { "type": "range", "id": "limit", "label": "Products shown", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "View all" },
+    { "type": "url", "id": "link_url", "label": "Link" }
+  ],
+  "presets": [{ "name": "Néroli favourites" }]
+}
+{% endschema %}

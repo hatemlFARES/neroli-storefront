@@ -1,0 +1,87 @@
+{%- doc -%}
+  "Between us, darling." — the approved striped section.
+  The button opens the existing Néroli account sign-up popup (section "neroli-join",
+  footer group), which creates the customer account and hands out the welcome code.
+  The email typed here is carried into that popup. Without the popup on the page,
+  the form falls back to Shopify's own account sign-up.
+{%- enddoc -%}
+
+{%- assign account_path = section.settings.account_path | default: '/pages/my-neroli' -%}
+
+<section class="n-section n-news n-section--{{ section.settings.background }}">
+  <div class="n-wrap">
+    <div class="n-news__card">
+      {%- if section.settings.label != blank -%}
+        <p class="n-label" data-n-reveal>{{ section.settings.label }}</p>
+      {%- endif -%}
+      <h2 class="n-heading" data-n-reveal style="--n-delay: 60ms;">{{ section.settings.heading }}</h2>
+      {%- if section.settings.offer != blank -%}
+        <p class="n-news__offer" data-n-reveal style="--n-delay: 120ms;">{{ section.settings.offer }}</p>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="n-body" data-n-reveal style="--n-delay: 160ms;">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      {%- if customer -%}
+        <div class="n-actions" style="justify-content: center;">
+          <a class="n-button n-button--outline" href="{{ account_path }}">{{ section.settings.member_label }}</a>
+        </div>
+      {%- else -%}
+        <form class="n-news__form" action="{{ routes.account_register_url }}" method="get" data-n-join>
+          <label class="visually-hidden" for="NJoinEmail-{{ section.id }}">{{ section.settings.placeholder }}</label>
+          <input
+            class="n-news__input"
+            id="NJoinEmail-{{ section.id }}"
+            type="email"
+            placeholder="{{ section.settings.placeholder }}"
+            autocomplete="email"
+            autocapitalize="off"
+            spellcheck="false"
+            data-n-join-email
+          >
+          <button type="submit" class="n-button n-button--outline" data-open="create">
+            {{- section.settings.button_label -}}
+          </button>
+        </form>
+        {%- if section.settings.fineprint != blank -%}
+          <p class="n-news__note">{{ section.settings.fineprint }}</p>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Néroli join (striped)",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "stripes", "label": "Zaya stripes" },
+        { "value": "blue", "label": "Morning blue" },
+        { "value": "pink", "label": "Powder pink" }
+      ],
+      "default": "stripes"
+    },
+    { "type": "text", "id": "label", "label": "Label", "default": "Join Néroli" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Between us, darling." },
+    { "type": "text", "id": "offer", "label": "Secondary heading", "default": "10% off your first order." },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Create your Néroli account and enjoy 10% off your first order, plus 5% back in store credit on every purchase.</p>"
+    },
+    { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Your email address" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Join & get 10% off" },
+    { "type": "text", "id": "fineprint", "label": "Small text", "default": "One use per customer." },
+    { "type": "text", "id": "member_label", "label": "Button for signed-in customers", "default": "Go to My Néroli" },
+    { "type": "text", "id": "account_path", "label": "Account page", "default": "/pages/my-neroli" }
+  ],
+  "presets": [{ "name": "Néroli join (striped)" }]
+}
+{% endschema %}

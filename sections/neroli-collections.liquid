@@ -1,0 +1,91 @@
+{%- assign panels = 'a,b' | split: ',' -%}
+
+<section class="n-section n-panels n-section--{{ section.settings.background }}">
+  <div class="n-wrap">
+    {%- if section.settings.heading != blank -%}
+      <div class="n-head">
+        <h2 class="n-heading" data-n-reveal>{{ section.settings.heading }}</h2>
+      </div>
+    {%- endif -%}
+    <div class="n-panels__grid">
+      {%- for p in panels -%}
+        {%- liquid
+          assign image_key = 'image_' | append: p
+          assign title_key = 'title_' | append: p
+          assign text_key = 'text_' | append: p
+          assign cta_key = 'cta_' | append: p
+          assign coll_key = 'collection_' | append: p
+          assign image = section.settings[image_key]
+          assign coll = section.settings[coll_key]
+          assign url = routes.all_products_collection_url
+          if coll != blank
+            assign url = coll.url
+          endif
+          assign title = section.settings[title_key] | default: coll.title
+        -%}
+        <article class="n-panel" data-n-reveal style="--n-delay: {{ forloop.index0 | times: 100 }}ms;">
+          <a class="n-panel__link" href="{{ url }}">
+            <div class="n-media">
+              {%- if image != blank -%}
+                {{
+                  image
+                  | image_url: width: 1400
+                  | image_tag:
+                    widths: '500, 800, 1100, 1400',
+                    sizes: '(min-width: 750px) 50vw, 100vw',
+                    loading: 'lazy',
+                    alt: image.alt
+                }}
+              {%- else -%}
+                {{ 'collection-1' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+            <div class="n-panel__text">
+              <h3 class="n-panel__title">{{ title }}</h3>
+              {%- if section.settings[cta_key] != blank -%}
+                <span class="n-link n-panel__cta">{{ section.settings[cta_key] }}</span>
+              {%- endif -%}
+              {%- if section.settings[text_key] != blank -%}
+                <p class="n-panel__sub">{{ section.settings[text_key] }}</p>
+              {%- endif -%}
+            </div>
+          </a>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Néroli collections",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by collection" },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "cotton", "label": "Cotton white" },
+        { "value": "white", "label": "Pure white" },
+        { "value": "vanilla", "label": "Vanilla milk" }
+      ],
+      "default": "cotton"
+    },
+    { "type": "header", "content": "Collection one" },
+    { "type": "collection", "id": "collection_a", "label": "Collection" },
+    { "type": "image_picker", "id": "image_a", "label": "Image" },
+    { "type": "text", "id": "title_a", "label": "Title", "default": "Longwear" },
+    { "type": "text", "id": "text_a", "label": "Line", "default": "For mornings that turn into afternoons." },
+    { "type": "text", "id": "cta_a", "label": "Link label", "default": "Explore" },
+    { "type": "header", "content": "Collection two" },
+    { "type": "collection", "id": "collection_b", "label": "Collection" },
+    { "type": "image_picker", "id": "image_b", "label": "Image" },
+    { "type": "text", "id": "title_b", "label": "Title", "default": "Shortwear" },
+    { "type": "text", "id": "text_b", "label": "Line", "default": "A little lighter. A little softer." },
+    { "type": "text", "id": "cta_b", "label": "Link label", "default": "Explore" }
+  ],
+  "presets": [{ "name": "Néroli collections" }]
+}
+{% endschema %}

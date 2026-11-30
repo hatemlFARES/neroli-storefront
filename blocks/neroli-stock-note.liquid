@@ -1,0 +1,127 @@
+{%- doc -%}
+  Low-stock note for the product page. Shows "Only 3 left in size L." after a size is
+  selected, using the real Shopify stock of that size. Hidden when stock is above the
+  threshold, when stock isn't tracked, or when the size is sold out.
+{%- enddoc -%}
+
+{%- liquid
+  assign product = closest.product
+  assign threshold = block.settings.threshold
+  assign current = product.selected_variant
+  assign show_now = false
+  if current and current.inventory_management == 'shopify' and current.inventory_policy == 'deny'
+    if current.inventory_quantity > 0 and current.inventory_quantity <= threshold
+      assign show_now = true
+    endif
+  endif
+-%}
+
+<div
+  class="n-stock"
+  data-n-stock
+  data-threshold="{{ threshold }}"
+  data-template="{{ block.settings.message | escape }}"
+  {{ block.shopify_attributes }}
+>
+  <script type="application/json" data-n-stock-data>
+    {
+      {%- for v in product.variants -%}
+        {%- liquid
+          assign qty = 'null'
+          if v.inventory_management == 'shopify' and v.inventory_policy == 'deny'
+            assign qty = v.inventory_quantity
+          endif
+        -%}
+        "{{ v.id }}": { "q": {{ qty }}, "s": {{ v.option1 | json }} }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    }
+  </script>
+  <p class="n-stock__msg" role="status" aria-live="polite"{% unless show_now %} hidden{% endunless %}>
+    {%- if show_now -%}
+      {{ block.settings.message | replace: '[count]', current.inventory_quantity | replace: '[size]', current.option1 }}
+    {%- endif -%}
+  </p>
+</div>
+
+{% javascript %}
+  (() => {
+    if (window.__nStockReady) return;
+    window.__nStockReady = true;
+
+    const update = () => {
+      document.querySelectorAll('[data-n-stock]').forEach((el) => {
+        const msg = el.querySelector('.n-stock__msg');
+        const raw = el.querySelector('[data-n-stock-data]');
+        if (!msg || !raw) return;
+        let data = {};
+        try { data = JSON.parse(raw.textContent); } catch (e) { return; }
+
+        const scope = el.closest('.shopify-section') || document;
+        const idInput =
+          scope.querySelector('form[action*="/cart/add"] input[name="id"]') ||
+          scope.querySelector('input[name="id"]');
+        const variant = idInput ? data[idInput.value] : null;
+        const limit = Number(el.dataset.threshold) || 0;
+
+        if (variant && variant.q !== null && variant.q > 0 && variant.q <= limit) {
+          msg.textContent = el.dataset.template
+            .replace('[count]', variant.q)
+            .replace('[size]', variant.s || '');
+          msg.hidden = false;
+        } else {
+          msg.hidden = true;
+        }
+      });
+    };
+
+    // A size was picked: wait for the theme to update the selected variant, then check.
+    const later = () => {
+      window.setTimeout(update, 60);
+      window.setTimeout(update, 400);
+    };
+
+    document.addEventListener('change', (event) => {
+      if (event.target.matches('input[type="radio"], select')) later();
+    }, true);
+    document.addEventListener('variant:update', later, true);
+  })();
+{% endjavascript %}
+
+{% stylesheet %}
+  .n-stock__msg {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    font-family: var(--n-sans, var(--font-body--family));
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: var(--n-ink, currentColor);
+  }
+
+  .n-stock__msg::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #C9A0A0;
+  }
+
+  .n-stock__msg[hidden] { display: none; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Low stock note (Néroli)",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Appears after a size is selected, only when that size's real stock is at or below the number below."
+    },
+    { "type": "range", "id": "threshold", "label": "Show when stock is at or below", "min": 1, "max": 10, "step": 1, "default": 5 },
+    { "type": "text", "id": "message", "label": "Message", "default": "Only [count] left in size [size].", "info": "[count] = pieces left, [size] = selected size." }
+  ],
+  "presets": [{ "name": "Low stock note (Néroli)" }]
+}
+{% endschema %}
