@@ -112,6 +112,7 @@
               >
                 <scroll-hint class="cart-drawer__items">
                   {% render 'cart-products', context: 'drawer' %}
+                  {% render 'neroli-cart-upsell', limit: 3, title: 'You may also love' %}
                 </scroll-hint>
 
                 <div class="cart-drawer__summary">
