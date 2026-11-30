@@ -1,292 +1,130 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
-      "blocks": {
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
-          "settings": {
-            "text": "<p>Made for Beautiful Nights</p>",
-            "text_color": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "max_width": "narrow",
-            "alignment": "center",
-            "type_preset": "h1",
-            "font": "var(--font-heading--family)",
-            "line_height": "display-tight",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "text_subhead01": {
-          "type": "text",
-          "name": "t:names.text",
-          "settings": {
-            "text": "<p>Crafted from real, breathable fabrics — never polyester — for sleepwear that feels as good as it looks.</p>",
-            "text_color": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "max_width": "narrow",
-            "alignment": "center",
-            "type_preset": "rte",
-            "font": "var(--font-body--family)",
-            "line_height": "body-loose",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 8,
-            "padding-block-end": 24,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
-          "settings": {
-            "label": "Shop New Arrivals",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "#CFA0A0",
-            "custom_button_text": "#2B2420",
-            "custom_button_border": "#CFA0A0",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "text_YLPk4p",
-        "text_subhead01",
-        "button_H9gpTf"
-      ],
-      "name": "t:names.hero",
+    "hero": {
+      "type": "neroli-hero",
       "settings": {
-        "media_type_1": "video",
-        "video_1": "shopify://files/videos/neroli-hero-opening-scene.mp4",
-        "media_type_2": "image",
-        "stack_media_on_mobile": false,
-        "custom_mobile_media": false,
-        "media_type_1_mobile": "image",
-        "media_type_2_mobile": "image",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 12,
-        "section_width": "full-width",
-        "section_height": "full-screen",
-        "section_height_custom": 50,
-        "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": true,
-        "overlay_color": "#2B242040",
-        "overlay_style": "gradient",
-        "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 0,
-        "padding-block-end": 72
+        "layout": "full",
+        "frame": "landscape",
+        "video": "shopify://files/videos/neroli-hero-picnic-12s.mp4",
+        "image": "shopify://shop_images/neroli-hero-picnic-12s-poster.jpg",
+        "focus": "center",
+        "video_mobile": "",
+        "image_mobile": "",
+        "text_tone": "light",
+        "show_lines": true,
+        "line_label_left": "Sleepwear & loungewear",
+        "line_label_right": "Néroli",
+        "heading": "Life feels softer",
+        "heading_italic": "in Néroli.",
+        "text": "<p>Thoughtfully designed sleepwear for slower mornings, quieter evenings and everything in between.</p>",
+        "button_label": "Explore the collection",
+        "button_link": "shopify://collections/all",
+        "link_label": "",
+        "link_url": ""
       }
     },
-    "fabric_story_section": {
-      "type": "fabric-story",
+    "favorites": {
+      "type": "neroli-favorites",
       "settings": {
-        "image": "shopify://shop_images/neroli-fabric-story-2.jpg",
-        "background_color": "#F1EFEC",
-        "eyebrow": "Fabric First",
-        "headline": "Mornings Made Soft",
-        "body": "<p>No polyester. No shortcuts. Every Néroli piece is cut from genuine, breathable natural fabric — gentle on your skin from the first stretch of morning to the last quiet moment of night.</p>",
-        "padding_top": 24,
-        "padding_bottom": 24
+        "background": "cotton",
+        "label": "",
+        "heading": "Find your softer side.",
+        "products": [
+          "nola-set-soft-beige",
+          "auri-set-white-pointelle",
+          "zaya-set-blue-white-stripes",
+          "milu-set-100-organic-bamboo",
+          "aelia-set-cream-pointelle",
+          "luma-set-black",
+          "auri-set-white-pointelle-1",
+          "alba-grey-pointelle-t-shirt"
+        ],
+        "limit": 8,
+        "link_label": "View all",
+        "link_url": "shopify://collections/all"
       }
     },
-    "pajama_showcase_section": {
-      "type": "pajama-showcase",
-      "blocks": {
-        "tile_1": {
-          "type": "tile",
-          "settings": {
-            "product": "luma-set-black",
-            "name": "Luma Black"
-          }
-        },
-        "tile_2": {
-          "type": "tile",
-          "settings": {
-            "product": "auri-set-white-pointelle",
-            "name": "Luma Blush"
-          }
-        },
-        "tile_3": {
-          "type": "tile",
-          "settings": {
-            "product": "zaya-set-blue-white-stripes",
-            "name": "Zaya Stripes"
-          }
-        },
-        "tile_4": {
-          "type": "tile",
-          "settings": {
-            "product": "milu-set-100-organic-bamboo",
-            "name": "Milu Bamboo"
-          }
-        },
-        "tile_5": {
-          "type": "tile",
-          "settings": {
-            "product": "aelia-set-cream-pointelle",
-            "name": "Aelia Cream"
-          }
-        },
-        "tile_6": {
-          "type": "tile",
-          "settings": {
-            "product": "auri-set-white-pointelle-1",
-            "name": "Auri White"
-          }
-        },
-        "tile_7": {
-          "type": "tile",
-          "settings": {
-            "product": "alba-grey-pointelle-t-shirt",
-            "name": "Alba Tee"
-          }
-        },
-        "tile_8": {
-          "type": "tile",
-          "settings": {
-            "product": "nola-set-soft-beige",
-            "name": "Nola Beige"
-          }
-        }
-      },
-      "block_order": [
-        "tile_8",
-        "tile_1",
-        "tile_2",
-        "tile_3",
-        "tile_4",
-        "tile_5",
-        "tile_6",
-        "tile_7"
-      ],
-      "name": "Pajama showcase",
+    "collections": {
+      "type": "neroli-collections",
       "settings": {
-        "heading": "This Season's Favorites",
-        "padding_top": 48,
-        "padding_bottom": 64,
-        "layout": "grid",
-        "tiles_per_view": 4
+        "heading": "Shop by collection",
+        "background": "cotton",
+        "collection_a": "longwear",
+        "image_a": "shopify://shop_images/neroli-longwear-zaya.jpg",
+        "title_a": "Longwear",
+        "text_a": "For mornings that turn into afternoons.",
+        "cta_a": "Explore",
+        "collection_b": "short",
+        "image_b": "shopify://shop_images/neroli-shortwear-aelia.jpg",
+        "title_b": "Shortwear",
+        "text_b": "A little lighter. A little softer.",
+        "cta_b": "Explore"
       }
     },
-    "lookbook_gallery_section": {
-      "type": "lookbook-gallery",
-      "name": "Lookbook gallery",
-      "blocks": {
-        "bed_a": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/neroli-gallery-2.jpg",
-            "new_row": true,
-            "focus_x": 50,
-            "focus_y": 50
-          }
-        },
-        "bed_b": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/neroli-gallery-8.jpg",
-            "new_row": false,
-            "focus_x": 50,
-            "focus_y": 50
-          }
-        },
-        "picnic_a": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/neroli-gallery-7.jpg",
-            "new_row": true,
-            "focus_x": 50,
-            "focus_y": 50
-          }
-        },
-        "picnic_b": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/neroli-gallery-3.jpg",
-            "new_row": false,
-            "focus_x": 50,
-            "focus_y": 50
-          }
-        },
-        "chair": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/neroli-gallery-4.jpg",
-            "new_row": true,
-            "focus_x": 50,
-            "focus_y": 50
-          }
-        },
-        "kitchen": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/neroli-gallery-9.jpg",
-            "new_row": false,
-            "focus_x": 50,
-            "focus_y": 50
-          }
-        }
-      },
-      "block_order": [
-        "bed_a",
-        "bed_b",
-        "picnic_a",
-        "picnic_b",
-        "chair",
-        "kitchen"
-      ],
+    "nola": {
+      "type": "neroli-feature",
       "settings": {
-        "heading": "",
-        "padding_top": 0,
-        "padding_bottom": 0
+        "background": "cotton",
+        "product": "nola-set-soft-beige",
+        "video": "shopify://files/videos/neroli-hero-opening-scene.mp4",
+        "image": "shopify://shop_images/neroli-nola-orange.jpg",
+        "label": "The softer side of everyday",
+        "heading": "Meet Nola.",
+        "text": "<p>Effortlessly relaxed, beautifully fluid and soft to the touch. Designed for the moments when comfort is all you need.</p>",
+        "button_label": "Discover Nola"
+      }
+    },
+    "fabrics": {
+      "type": "neroli-fabrics",
+      "settings": {
+        "background": "cotton",
+        "label": "Feel the difference",
+        "heading": "Softness is in the details.",
+        "text": "<p>Delicate textures, beautifully flowing fabrics and thoughtful finishing. Every detail is considered with the way you want to feel in mind.</p>",
+        "button_label": "Discover our fabrics",
+        "button_link": "shopify://collections/all",
+        "image_1": "shopify://shop_images/neroli-fabric-blush.jpg",
+        "name_1": "Luma",
+        "detail_1": "Blush",
+        "image_2": "shopify://shop_images/neroli-fabric-pointelle-white.jpg",
+        "name_2": "Auri",
+        "detail_2": "White pointelle",
+        "image_3": "shopify://shop_images/neroli-fabric-zaya-stripe.jpg",
+        "name_3": "Zaya",
+        "detail_3": "Blue & white stripes",
+        "image_4": "shopify://shop_images/neroli-fabric-pointelle-cream.jpg",
+        "name_4": "Aelia",
+        "detail_4": "Cream pointelle"
+      }
+    },
+    "story": {
+      "type": "neroli-story",
+      "settings": {
+        "background": "cotton",
+        "image": "shopify://shop_images/neroli-story-morning.jpg",
+        "label": "The story behind the softness",
+        "heading": "More than something to sleep in.",
+        "text": "<p>Inspired by the delicate orange blossom, Néroli celebrates the beauty of slowing down. We believe the pieces closest to your skin should bring comfort, confidence and a little joy to your everyday life.</p>",
+        "button_label": "Our story",
+        "button_link": "/pages/about-us"
+      }
+    },
+    "packaging": {
+      "type": "neroli-packaging",
+      "settings": {
+        "background": "white",
+        "scroll_length": 220,
+        "label": "The Néroli experience",
+        "heading": "A little something, just for you.",
+        "text": "<p>Thoughtfully wrapped, made to feel special.</p>",
+        "image_1": "shopify://shop_images/neroli-packaging-1.jpg",
+        "step_1": "Tied with a ribbon",
+        "image_2": "shopify://shop_images/neroli-packaging-2.jpg",
+        "step_2": "Wrapped in tissue",
+        "image_3": "shopify://shop_images/neroli-packaging-3.jpg",
+        "step_3": "Folded, just for you"
       }
     }
   },
-  "order": [
-    "hero_jVaWmY",
-    "pajama_showcase_section",
-    "fabric_story_section",
-    "lookbook_gallery_section"
-  ]
+  "order": ["hero", "favorites", "collections", "nola", "fabrics", "story", "packaging"]
 }

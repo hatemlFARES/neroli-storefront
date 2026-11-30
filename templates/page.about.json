@@ -1,0 +1,96 @@
+{
+  "sections": {
+    "hero": {
+      "type": "neroli-hero",
+      "settings": {
+        "layout": "split",
+        "image": "shopify://shop_images/neroli-gift-boxes.jpg",
+        "focus": "center",
+        "text_tone": "dark",
+        "show_lines": true,
+        "line_label_left": "Our story",
+        "line_label_right": "Néroli",
+        "heading": "Inspired by",
+        "heading_italic": "the calm of neroli.",
+        "text": "<p>Sleepwear designed to help you slow down and enjoy the peaceful moments at home.</p>",
+        "button_label": "Explore the collection",
+        "button_link": "shopify://collections/all",
+        "link_label": "",
+        "link_url": ""
+      }
+    },
+    "about": {
+      "type": "neroli-intro",
+      "settings": {
+        "background": "cotton",
+        "label": "About Néroli",
+        "heading": "Elegance, comfort and softness.",
+        "text": "<p>Néroli is a sleepwear brand inspired by the calming essence of neroli oil. Our pajamas are designed to combine elegance, comfort and softness, helping you slow down and enjoy peaceful moments at home.</p><p>With delicate designs and carefully chosen fabrics, we create pieces that feel timeless, cozy and effortlessly beautiful.</p>",
+        "link_label": "",
+        "show_rule": true
+      }
+    },
+    "founder": {
+      "type": "neroli-story",
+      "settings": {
+        "background": "cotton",
+        "image": "shopify://shop_images/neroli-nola-portrait.jpg",
+        "label": "How it began",
+        "heading": "Born from a quiet dream.",
+        "text": "<p>Néroli was born from a passion for creating sleepwear that feels both comforting and inspiring.</p><p>Our founder envisioned a brand that brings serenity into everyday life, through thoughtful design, soft fabrics and an aesthetic of calm and simplicity.</p><p>What started as a personal dream soon grew into a brand dedicated to helping others embrace rest and relaxation, in style.</p>",
+        "button_label": "",
+        "button_link": ""
+      }
+    },
+    "values": {
+      "type": "neroli-values",
+      "blocks": {
+        "value_calm": {
+          "type": "value",
+          "settings": {
+            "title": "The calm of neroli",
+            "text": "<p>Our name comes from neroli, the delicate orange blossom known for its soothing, calming scent. Every piece is designed to bring that same sense of ease into your day.</p>"
+          }
+        },
+        "value_fabric": {
+          "type": "value",
+          "settings": {
+            "title": "Carefully chosen fabrics",
+            "text": "<p>Soft fabrics, selected with care and gentle on your skin, from the first stretch of morning to the last quiet moment of night.</p>"
+          }
+        },
+        "value_timeless": {
+          "type": "value",
+          "settings": {
+            "title": "Timeless by design",
+            "text": "<p>Delicate details and simple lines make pieces that feel cozy, effortless and beautiful, season after season.</p>"
+          }
+        }
+      },
+      "block_order": ["value_calm", "value_fabric", "value_timeless"],
+      "settings": {
+        "background": "cotton",
+        "label": "",
+        "heading": "What we believe in."
+      }
+    },
+    "collections": {
+      "type": "neroli-collections",
+      "settings": {
+        "heading": "Shop the collections",
+        "background": "cotton",
+        "collection_a": "longwear",
+        "image_a": "shopify://shop_images/neroli-longwear-zaya.jpg",
+        "title_a": "Longwear",
+        "text_a": "For mornings that turn into afternoons.",
+        "cta_a": "Explore",
+        "collection_b": "short",
+        "image_b": "shopify://shop_images/neroli-shortwear-aelia.jpg",
+        "title_b": "Shortwear",
+        "text_b": "A little lighter. A little softer.",
+        "cta_b": "Explore"
+      }
+    }
+  },
+  "order": ["hero", "about", "founder", "values", "collections"]
+}

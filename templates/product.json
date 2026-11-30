@@ -1,12 +1,4 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */{
+{
   "sections": {
     "main": {
       "type": "product-information",
@@ -201,6 +193,13 @@
               },
               "blocks": {}
             },
+            "neroli_stock": {
+              "type": "neroli-stock-note",
+              "settings": {
+                "threshold": 5,
+                "message": "Only [count] left in size [size]."
+              }
+            },
             "buy_buttons_eYQEYi": {
               "type": "buy-buttons",
               "settings": {
@@ -278,32 +277,6 @@
                 "empty_text": "Need help choosing a size? Send us a message and we will help you find your fit."
               }
             },
-            "text_shipping": {
-              "type": "text",
-              "name": "Free shipping note",
-              "settings": {
-                "text": "<p>Free shipping on orders over ₪250</p>",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "center",
-                "type_preset": "custom",
-                "font": "var(--font-body--family)",
-                "font_size": "0.75rem",
-                "line_height": "normal",
-                "letter_spacing": "loose",
-                "case": "uppercase",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
             "neroli_accordion": {
               "type": "neroli-product-accordion",
               "settings": {
@@ -319,8 +292,8 @@
             "neroli_swatches",
             "neroli_size_guide",
             "variant_picker_R3rGDr",
+            "neroli_stock",
             "buy_buttons_eYQEYi",
-            "text_shipping",
             "neroli_accordion"
           ]
         }
