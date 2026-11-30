@@ -41,7 +41,10 @@
         "menu_3_heading": "Information",
         "menu_3": "neroli-footer-info",
         "copyright": "Néroli",
-        "show_payment": true
+        "show_payment": true,
+        "logo": "shopify://shop_images/neroli-monogram-navy.png",
+        "instagram_url": "https://www.instagram.com/neroli_sleepwear/",
+        "facebook_url": "https://www.facebook.com/share/1BtgD6xCEX/"
       }
     },
     "neroli_footer_mark": {
@@ -59,12 +62,19 @@
       "blocks": {
         "footer_copyright_jweRK8": {
           "type": "footer-copyright",
-          "settings": { "show_powered_by": false, "font_size": "0.75rem", "case": "none" },
+          "settings": {
+            "show_powered_by": false,
+            "font_size": "0.75rem",
+            "case": "none"
+          },
           "blocks": {}
         },
         "footer_policy_list_VCdnpa": {
           "type": "footer-policy-list",
-          "settings": { "font_size": "0.75rem", "case": "none" },
+          "settings": {
+            "font_size": "0.75rem",
+            "case": "none"
+          },
           "blocks": {}
         },
         "social_links_Ew63Kq": {
@@ -79,7 +89,11 @@
           "blocks": {}
         }
       },
-      "block_order": ["footer_copyright_jweRK8", "footer_policy_list_VCdnpa", "social_links_Ew63Kq"],
+      "block_order": [
+        "footer_copyright_jweRK8",
+        "footer_policy_list_VCdnpa",
+        "social_links_Ew63Kq"
+      ],
       "name": "t:names.utilities",
       "settings": {
         "section_width": "page-width",
@@ -92,5 +106,11 @@
       }
     }
   },
-  "order": ["neroli_join", "neroli_newsletter", "neroli_footer", "neroli_footer_mark", "footer_utilities_jLGE8U"]
+  "order": [
+    "neroli_join",
+    "neroli_newsletter",
+    "neroli_footer",
+    "neroli_footer_mark",
+    "footer_utilities_jLGE8U"
+  ]
 }

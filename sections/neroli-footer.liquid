@@ -7,15 +7,16 @@
   <div class="n-wrap">
     <div class="n-foot__cols">
       <div class="n-foot__brand">
-        <a class="n-foot__logo" href="{{ routes.root_url }}">
+        <a class="n-foot__logo" href="{{ routes.root_url }}" aria-label="{{ section.settings.wordmark | default: shop.name | escape }}">
           {%- if section.settings.logo != blank -%}
             {{
               section.settings.logo
-              | image_url: width: 280
-              | image_tag: widths: '140, 280', sizes: '130px', loading: 'lazy', alt: shop.name
+              | image_url: width: 160
+              | image_tag: widths: '80, 120, 160', sizes: '48px', loading: 'lazy', alt: '', class: 'n-foot__mark'
             }}
-          {%- else -%}
-            {{ section.settings.wordmark }}
+          {%- endif -%}
+          {%- if section.settings.wordmark != blank -%}
+            <span class="n-foot__word">{{ section.settings.wordmark }}</span>
           {%- endif -%}
         </a>
         {%- if section.settings.tagline != blank -%}
@@ -80,6 +81,29 @@
   </div>
 </section>
 
+{% stylesheet %}
+  .n-foot .n-foot__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .n-foot .n-foot__logo .n-foot__mark {
+    width: auto;
+    height: 44px;
+    max-width: none;
+    object-fit: contain;
+  }
+
+  .n-foot .n-foot__word {
+    font-family: var(--n-serif);
+    font-weight: var(--n-serif-weight);
+    font-size: 28px;
+    line-height: 1;
+    color: var(--n-ink);
+  }
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "Néroli footer",
@@ -96,7 +120,7 @@
       "default": "cotton"
     },
     { "type": "header", "content": "Brand" },
-    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Shown about 130px wide. Without a logo, the wordmark text is used." },
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Shown beside the wordmark, about 44px tall." },
     { "type": "text", "id": "wordmark", "label": "Wordmark", "default": "néroli" },
     { "type": "text", "id": "tagline", "label": "Line", "default": "Life feels softer in Néroli." },
     { "type": "url", "id": "instagram_url", "label": "Instagram" },
