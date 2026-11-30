@@ -35,7 +35,7 @@
     Split layout: the vertical campaign video is shown whole (never stretched or cropped
     sideways) beside the headline on desktop, and above it on phones.
   {%- endcomment -%}
-  <section class="n-section n-hero-split" aria-labelledby="NHeroTitle-{{ section.id }}">
+  <section class="n-section n-hero-split n-hero-split--{{ section.settings.frame }}" aria-labelledby="NHeroTitle-{{ section.id }}">
     <div class="n-hero-split__frame">
       {%- if desktop_video_url != blank -%}
         <video
@@ -350,6 +350,37 @@
     .n-hero-split__frame img { object-position: center; }
   }
 
+  /* Landscape frame: text left, wide video right (like the featured-set section) */
+  .n-section.n-hero-split.n-hero-split--landscape {
+    height: auto;
+    padding: clamp(16px, 3vw, 40px) var(--n-gutter) var(--n-space);
+    row-gap: 24px;
+  }
+
+  .n-hero-split--landscape .n-hero-split__frame {
+    aspect-ratio: 16 / 9;
+    height: auto;
+    max-height: none;
+  }
+
+  .n-hero-split--landscape .n-hero-split__frame video,
+  .n-hero-split--landscape .n-hero-split__frame img { object-position: center; }
+
+  .n-hero-split--landscape .n-hero-split__copy { padding: 0; }
+
+  @media screen and (min-width: 750px) {
+    .n-section.n-hero-split.n-hero-split--landscape {
+      max-width: var(--n-max);
+      margin-inline: auto;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: clamp(24px, 4vw, 72px);
+      align-items: center;
+    }
+
+    .n-hero-split--landscape .n-hero-split__frame { grid-column: 2; height: auto; aspect-ratio: 16 / 9; }
+    .n-hero-split--landscape .n-hero-split__copy { gap: 28px; justify-content: center; }
+  }
+
   /* Light text over video or darker media */
   .n-hero--light {
     --n-hero-ink: #ffffff;
@@ -409,6 +440,16 @@
         { "value": "full", "label": "Full width — media behind the headline" }
       ],
       "default": "full"
+    },
+    {
+      "type": "select",
+      "id": "frame",
+      "label": "Video frame (split layout)",
+      "options": [
+        { "value": "square", "label": "Square, full height" },
+        { "value": "landscape", "label": "Landscape, beside the text" }
+      ],
+      "default": "square"
     },
     { "type": "header", "content": "Media" },
     { "type": "video", "id": "video", "label": "Video", "info": "Computers. In the split layout use a square video." },
