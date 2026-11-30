@@ -115,13 +115,16 @@
       <video
         data-n-video="all"
         data-src="{{ desktop_video_url }}"
-        {% if poster != blank %}poster="{{ poster | image_url: width: 1600 }}"{% endif %}
+        {% if poster != blank %}poster="{{ poster | image_url: width: 1920 }}"{% endif %}
         muted
         loop
         playsinline
         autoplay
         preload="none"
+        disablepictureinpicture
+        disableremoteplayback
         aria-hidden="true"
+        data-n-loop-fade
       ></video>
     </div>
   {%- else -%}
@@ -273,7 +276,10 @@
     transition: opacity 450ms ease;
   }
 
-  .n-hero-split__frame video.is-fading { opacity: 0; }
+  .n-hero-split__frame video.is-fading,
+  .n-hero__media video.is-fading { opacity: 0; }
+
+  .n-hero__media video { transition: opacity 450ms ease; }
 
   .n-hero-split__copy {
     display: flex;
