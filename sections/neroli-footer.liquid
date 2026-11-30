@@ -22,6 +22,9 @@
         {%- if section.settings.tagline != blank -%}
           <p class="n-foot__tagline">{{ section.settings.tagline }}</p>
         {%- endif -%}
+        {%- if section.settings.email != blank -%}
+          <p class="n-foot__contact"><a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></p>
+        {%- endif -%}
 
         {%- capture social_links -%}
           {%- for s in socials -%}
@@ -95,6 +98,20 @@
     object-fit: contain;
   }
 
+  .n-foot .n-foot__contact {
+    margin: 10px 0 0;
+    font-size: 13px;
+  }
+
+  .n-foot .n-foot__contact a {
+    color: var(--n-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--n-border);
+    text-underline-offset: 4px;
+  }
+
+  .n-foot .n-foot__contact a:hover { text-decoration-color: currentColor; }
+
   .n-foot .n-foot__word {
     font-family: var(--n-serif);
     font-weight: var(--n-serif-weight);
@@ -123,6 +140,7 @@
     { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Shown beside the wordmark, about 44px tall." },
     { "type": "text", "id": "wordmark", "label": "Wordmark", "default": "néroli" },
     { "type": "text", "id": "tagline", "label": "Line", "default": "Life feels softer in Néroli." },
+    { "type": "text", "id": "email", "label": "Contact email" },
     { "type": "url", "id": "instagram_url", "label": "Instagram" },
     { "type": "url", "id": "facebook_url", "label": "Facebook" },
     { "type": "url", "id": "tiktok_url", "label": "TikTok" },
