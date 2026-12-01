@@ -1,0 +1,32 @@
+/* Néroli — round colour swatches on product cards.
+   Colours come from each product's "Swatch color" field (custom.swatch_color). */
+.n-card .n-card__swatches {
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.n-card .n-card__swatch {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  padding: 3px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  overflow: hidden;
+  transition: border-color var(--n-quick, 200ms) ease;
+}
+.n-card .n-card__swatch:hover { border-color: var(--n-border); }
+.n-card .n-card__swatch.is-current { border-color: var(--n-ink); }
+.n-card .n-card__swatch img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+.n-card__dot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--n-dot);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+.n-card__dot--stripes {
+  background: repeating-linear-gradient(90deg, var(--n-dot) 0 2px, #FFFFFF 2px 4px);
+}
