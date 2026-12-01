@@ -1,0 +1,179 @@
+{{ 'neroli-fabrics.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'neroli-fabrics.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign anchor = section.settings.anchor | default: section.settings.heading | handleize
+  assign notes = section.blocks | where: 'type', 'note'
+  assign pieces = section.settings.products
+-%}
+
+<section
+  id="{{ anchor }}"
+  class="n-section n-fab n-fab--{{ section.settings.layout }} n-section--{{ section.settings.background }}"
+  aria-labelledby="{{ anchor }}-title"
+>
+  <div class="n-wrap">
+    <div class="n-fab__grid">
+      <div class="n-fab__media">
+        <figure class="n-fab__main n-media" data-n-reveal>
+          {%- if section.settings.video != blank -%}
+            {%- render 'neroli-fab-video', video: section.settings.video, poster: section.settings.poster -%}
+          {%- elsif section.settings.poster != blank -%}
+            {{ section.settings.poster | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: '(min-width: 990px) 32vw, 92vw', loading: 'lazy', alt: section.settings.poster.alt }}
+          {%- else -%}
+            {{ 'apparel-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </figure>
+
+        <div class="n-fab__stack">
+          {%- if section.settings.detail != blank -%}
+            <figure class="n-fab-detail n-fab__detail" data-n-reveal style="--n-delay: 120ms;">
+              <div class="n-media">
+                {{ section.settings.detail | image_url: width: 900 | image_tag: widths: '300, 500, 700, 900', sizes: '(min-width: 990px) 18vw, 45vw', loading: 'lazy', alt: section.settings.detail.alt }}
+              </div>
+              {%- if section.settings.detail_caption != blank -%}<figcaption>{{ section.settings.detail_caption }}</figcaption>{%- endif -%}
+            </figure>
+          {%- endif -%}
+          {%- if section.settings.editorial != blank -%}
+            <figure class="n-fab-detail n-fab__editorial" data-n-reveal style="--n-delay: 220ms;">
+              <div class="n-media">
+                {{ section.settings.editorial | image_url: width: 900 | image_tag: widths: '300, 500, 700, 900', sizes: '(min-width: 990px) 18vw, 45vw', loading: 'lazy', alt: section.settings.editorial.alt }}
+              </div>
+            </figure>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="n-fab__text">
+        {%- if section.settings.label != blank -%}
+          <p class="n-label" data-n-reveal>{{ section.settings.label }}</p>
+        {%- endif -%}
+        <h2 id="{{ anchor }}-title" class="n-heading" data-n-reveal style="--n-delay: 60ms;">{{ section.settings.heading }}</h2>
+        {%- if section.settings.tagline != blank -%}
+          <p class="n-fab__tagline" data-n-reveal style="--n-delay: 110ms;">{{ section.settings.tagline }}</p>
+        {%- endif -%}
+        {%- if section.settings.composition != blank -%}
+          <p class="n-fab__composition" data-n-reveal style="--n-delay: 160ms;">
+            {%- if section.settings.composition_label != blank -%}<span>{{ section.settings.composition_label }}</span>{%- endif -%}
+            {{ section.settings.composition }}
+          </p>
+        {%- endif -%}
+        {%- if section.settings.intro != blank -%}
+          <div class="n-body n-fab__intro" data-n-reveal style="--n-delay: 200ms;">{{ section.settings.intro }}</div>
+        {%- endif -%}
+
+        {%- if notes.size > 0 -%}
+          <dl class="n-fab__notes">
+            {%- for block in notes -%}
+              <div class="n-fab__note" data-n-reveal style="--n-delay: {{ forloop.index0 | times: 80 }}ms;" {{ block.shopify_attributes }}>
+                <dt>{{ block.settings.title }}</dt>
+                <dd class="n-body">{{ block.settings.text }}</dd>
+              </div>
+            {%- endfor -%}
+          </dl>
+        {%- endif -%}
+
+        {%- if pieces != blank and pieces.size > 0 -%}
+          <div class="n-fab__pieces" data-n-reveal>
+            {%- if section.settings.pieces_label != blank -%}
+              <p class="n-label">{{ section.settings.pieces_label }}</p>
+            {%- endif -%}
+            <ul role="list">
+              {%- for product in pieces -%}
+                {%- liquid
+                  assign normalized = product.title | replace: ' – ', ' - ' | replace: ' — ', ' - '
+                  assign base_name = normalized | split: ' - ' | first | strip
+                  capture color_name
+                    render 'neroli-color-name', product: product
+                  endcapture
+                  assign color_name = color_name | strip
+                -%}
+                <li class="n-fab-piece">
+                  <a href="{{ product.url }}">
+                    <span class="n-fab-piece__img n-media">
+                      {%- if product.featured_media -%}
+                        {{ product.featured_media.preview_image | image_url: width: 400 | image_tag: widths: '160, 240, 320, 400', sizes: '(min-width: 990px) 9vw, 28vw', loading: 'lazy', alt: '' }}
+                      {%- endif -%}
+                    </span>
+                    <span class="n-fab-piece__name">{{ base_name | downcase }}</span>
+                    {%- if color_name != blank -%}<span class="n-fab-piece__meta">{{ color_name }}</span>{%- endif -%}
+                    <span class="n-fab-piece__meta">{{ product.price | money }}</span>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.link_label != blank -%}
+          <div class="n-actions" data-n-reveal>
+            <a class="n-link" href="{{ section.settings.link_url | default: routes.all_products_collection_url }}">
+              {{- section.settings.link_label -}}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Néroli fabric",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "cotton", "label": "Cotton white" },
+        { "value": "white", "label": "Pure white" },
+        { "value": "vanilla", "label": "Vanilla milk" },
+        { "value": "oat", "label": "Soft oat" },
+        { "value": "pink", "label": "Muted blush" }
+      ],
+      "default": "cotton"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "media-left", "label": "Media left" },
+        { "value": "media-right", "label": "Media right" }
+      ],
+      "default": "media-left"
+    },
+    { "type": "text", "id": "anchor", "label": "Section link name", "info": "Used by the fabric index at the top of the page, e.g. bamboo-viscose." },
+    { "type": "text", "id": "label", "label": "Fibre type", "default": "Natural fibre" },
+    { "type": "text", "id": "heading", "label": "Fabric name", "default": "Fabric" },
+    { "type": "text", "id": "tagline", "label": "Italic line" },
+    { "type": "text", "id": "composition_label", "label": "Composition label", "default": "Composition" },
+    { "type": "text", "id": "composition", "label": "Composition" },
+    { "type": "richtext", "id": "intro", "label": "Introduction" },
+    { "type": "header", "content": "Media" },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays muted on a loop once it is on screen." },
+    { "type": "image_picker", "id": "poster", "label": "Main image", "info": "Shown before the video plays, or instead of it." },
+    { "type": "image_picker", "id": "detail", "label": "Close-up" },
+    { "type": "text", "id": "detail_caption", "label": "Close-up caption" },
+    { "type": "image_picker", "id": "editorial", "label": "Editorial photo" },
+    { "type": "header", "content": "Pieces" },
+    { "type": "text", "id": "pieces_label", "label": "Pieces label", "default": "Wear it in" },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 4 },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Explore the pieces" },
+    { "type": "url", "id": "link_url", "label": "Link" }
+  ],
+  "blocks": [
+    {
+      "type": "note",
+      "name": "Fabric note",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "How it feels" },
+        { "type": "richtext", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Néroli fabric" }]
+}
+{% endschema %}

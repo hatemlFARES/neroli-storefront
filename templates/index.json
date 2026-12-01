@@ -82,7 +82,7 @@
         "heading": "Softness is in the details.",
         "text": "<p>Delicate textures, beautifully flowing fabrics and thoughtful finishing. Every detail is considered with the way you want to feel in mind.</p>",
         "button_label": "Discover our fabrics",
-        "button_link": "shopify://collections/all",
+        "button_link": "shopify://pages/our-fabrics",
         "image_1": "shopify://shop_images/neroli-fabric-blush.jpg",
         "name_1": "Luma",
         "detail_1": "Blush",
@@ -126,5 +126,13 @@
       }
     }
   },
-  "order": ["hero", "favorites", "collections", "nola", "fabrics", "story", "packaging"]
+  "order": [
+    "hero",
+    "favorites",
+    "collections",
+    "nola",
+    "fabrics",
+    "story",
+    "packaging"
+  ]
 }

@@ -1,0 +1,45 @@
+{%- doc -%}
+  A muted, looping video for the Our Fabrics page. It downloads only when it scrolls
+  near the screen and pauses when it leaves (assets/neroli-fabrics.js).
+
+  @param {object} video - Shopify video
+  @param {object} [poster] - Image shown before the video plays
+  @param {number} [max_width] - Widest source to load, default 720
+{%- enddoc -%}
+
+{%- liquid
+  assign max_w = max_width | default: 720
+  assign src = ''
+  assign best = 0
+  for s in video.sources
+    if s.format == 'mp4' and s.width <= max_w and s.width > best
+      assign src = s.url
+      assign best = s.width
+    endif
+  endfor
+  if src == blank
+    for s in video.sources
+      if s.format == 'mp4'
+        assign src = s.url
+        break
+      endif
+    endfor
+  endif
+  assign poster_image = poster | default: video.preview_image
+-%}
+
+{%- if src != blank -%}
+  <video
+    class="n-fab-video"
+    data-n-fab-video
+    data-src="{{ src }}"
+    {% if poster_image %}poster="{{ poster_image | image_url: width: 900 }}"{% endif %}
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-hidden="true"
+  ></video>
+{%- elsif poster_image -%}
+  {{ poster_image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: '' }}
+{%- endif -%}

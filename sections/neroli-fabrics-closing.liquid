@@ -1,0 +1,51 @@
+{{ 'neroli-fabrics.css' | asset_url | stylesheet_tag }}
+
+<section class="n-section n-fab-close n-section--{{ section.settings.background }}">
+  <div class="n-wrap">
+    <div class="n-fab-close__inner">
+      {%- if section.settings.logo != blank -%}
+        <div class="n-fab-mark" data-n-reveal>
+          {{ section.settings.logo | image_url: width: 160 | image_tag: loading: 'lazy', alt: 'Néroli' }}
+        </div>
+      {%- endif -%}
+      <h2 class="n-heading" data-n-reveal style="--n-delay: 80ms;">{{ section.settings.heading }}</h2>
+      {%- if section.settings.signature != blank -%}
+        <p class="n-fab-close__sign" data-n-reveal style="--n-delay: 160ms;">{{ section.settings.signature }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <div class="n-actions" data-n-reveal style="--n-delay: 240ms;">
+          <a class="n-button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+            {{- section.settings.button_label -}}
+          </a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Néroli fabrics closing",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "cotton", "label": "Cotton white" },
+        { "value": "white", "label": "Pure white" },
+        { "value": "vanilla", "label": "Vanilla milk" },
+        { "value": "pink", "label": "Muted blush" }
+      ],
+      "default": "pink"
+    },
+    { "type": "image_picker", "id": "logo", "label": "Logo mark" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Because comfort begins with what touches your skin." },
+    { "type": "text", "id": "signature", "label": "Italic line", "default": "Néroli — good night darling." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Explore the collection" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Néroli fabrics closing" }]
+}
+{% endschema %}

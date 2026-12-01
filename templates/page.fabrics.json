@@ -1,0 +1,493 @@
+{
+  "sections": {
+    "hero": {
+      "type": "neroli-fabrics-hero",
+      "blocks": {
+        "pillar_1": {
+          "type": "pillar",
+          "settings": {
+            "text": "Softness first"
+          }
+        },
+        "pillar_2": {
+          "type": "pillar",
+          "settings": {
+            "text": "Room to breathe"
+          }
+        },
+        "pillar_3": {
+          "type": "pillar",
+          "settings": {
+            "text": "Made to move"
+          }
+        },
+        "pillar_4": {
+          "type": "pillar",
+          "settings": {
+            "text": "Natural & plant-derived fibres"
+          }
+        },
+        "jump_bamboo": {
+          "type": "jump",
+          "settings": {
+            "label": "Bamboo viscose",
+            "note": "Milu",
+            "anchor": "bamboo-viscose"
+          }
+        },
+        "jump_pointelle": {
+          "type": "jump",
+          "settings": {
+            "label": "Cotton pointelle",
+            "note": "Auri · Alba · Aelia",
+            "anchor": "cotton-pointelle"
+          }
+        },
+        "jump_modal": {
+          "type": "jump",
+          "settings": {
+            "label": "Modal",
+            "note": "Nola",
+            "anchor": "modal"
+          }
+        },
+        "jump_rib": {
+          "type": "jump",
+          "settings": {
+            "label": "Cotton ribbed blend",
+            "note": "Luma",
+            "anchor": "cotton-ribbed-blend"
+          }
+        },
+        "jump_cotton": {
+          "type": "jump",
+          "settings": {
+            "label": "Pure cotton",
+            "note": "Zaya",
+            "anchor": "pure-cotton"
+          }
+        },
+        "jump_compare": {
+          "type": "jump",
+          "settings": {
+            "label": "Find your feel",
+            "note": "Compare",
+            "anchor": "find-your-feel"
+          }
+        }
+      },
+      "block_order": [
+        "pillar_1",
+        "pillar_2",
+        "pillar_3",
+        "pillar_4",
+        "jump_bamboo",
+        "jump_pointelle",
+        "jump_modal",
+        "jump_rib",
+        "jump_cotton",
+        "jump_compare"
+      ],
+      "settings": {
+        "background": "cotton",
+        "logo": "shopify://shop_images/neroli-logo-mark.png",
+        "label": "The fabric journal",
+        "heading": "The art of feeling good.",
+        "subheading": "Beautiful fabrics. Thoughtfully chosen. Made to feel like a second skin.",
+        "text": "<p>At Néroli, everything begins with how a piece feels. Before we think about a colour or a cut, we think about the fabric: how soft it is against your skin, how it breathes through a warm night, and how it moves when you do.</p><p>That is why we work with natural cotton and with fibres regenerated from plant cellulose, such as bamboo viscose and modal. Each one brings a different kind of comfort. Here is what you are wearing, and why we chose it.</p>",
+        "video": "shopify://files/videos/neroli-story-aelia-2.mp4",
+        "poster": "",
+        "image_1": "shopify://shop_images/neroli-fabric-pointelle-cream.jpg",
+        "caption_1": "Cream pointelle, Aelia",
+        "image_2": "shopify://shop_images/neroli-fabric-blush.jpg",
+        "caption_2": "Fine rib and satin drawstring, Luma",
+        "index_label": "Our fabrics"
+      }
+    },
+    "bamboo": {
+      "type": "neroli-fabric-chapter",
+      "blocks": {
+        "bamboo_note_1": {
+          "type": "note",
+          "settings": {
+            "title": "How it feels",
+            "text": "<p>Smooth and cool at first touch, with a soft, almost silky hand. The fine filaments lie flat against the skin, so there is nothing to scratch or catch.</p>"
+          }
+        },
+        "bamboo_note_2": {
+          "type": "note",
+          "settings": {
+            "title": "How it moves",
+            "text": "<p>Bamboo viscose has a beautiful, weighty drape. It falls close to the body and moves fluidly with you, while a touch of spandex gives Milu gentle stretch and helps the set keep its shape.</p>"
+          }
+        },
+        "bamboo_note_3": {
+          "type": "note",
+          "settings": {
+            "title": "Why we chose it for sleep",
+            "text": "<p>Viscose fibres take up moisture readily, so the fabric feels breathable and comfortable through the night. At 220 g it has a reassuring, cosy weight without ever feeling heavy: made for long-sleeve pajamas you will reach for night after night.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "bamboo_note_1",
+        "bamboo_note_2",
+        "bamboo_note_3"
+      ],
+      "settings": {
+        "background": "white",
+        "layout": "media-left",
+        "anchor": "bamboo-viscose",
+        "label": "Regenerated plant-derived fibre",
+        "heading": "Bamboo viscose",
+        "tagline": "Cool, fluid and quietly luxurious.",
+        "composition_label": "Composition",
+        "composition": "95% bamboo viscose · 5% spandex · 220 g",
+        "intro": "<p>Bamboo viscose begins with the bamboo plant, but it is not a natural fibre in the way cotton is. The bamboo is broken down into pulp, its cellulose is dissolved, and the solution is spun into new, very fine filaments. The result is a regenerated fibre: plant-derived in origin, with a smoothness that raw bamboo could never have on its own.</p>",
+        "video": "shopify://files/videos/neroli-story-milu-3.mp4",
+        "poster": "shopify://shop_images/neroli-dsc09944.jpg",
+        "detail": "shopify://shop_images/DSC09954.jpg",
+        "detail_caption": "The fall of Milu's wide pants",
+        "editorial": "shopify://shop_images/neroli-dsc09952.jpg",
+        "pieces_label": "Wear it in",
+        "products": [
+          "milu-set-100-organic-bamboo"
+        ],
+        "link_label": "Explore the pieces",
+        "link_url": "shopify://products/milu-set-100-organic-bamboo"
+      }
+    },
+    "pointelle": {
+      "type": "neroli-fabric-chapter",
+      "blocks": {
+        "pointelle_note_1": {
+          "type": "note",
+          "settings": {
+            "title": "How it feels",
+            "text": "<p>Soft and familiar, like your favourite cotton tee, with a gently textured surface. The open eyelets give the knit a light, airy hand.</p>"
+          }
+        },
+        "pointelle_note_2": {
+          "type": "note",
+          "settings": {
+            "title": "Why it breathes",
+            "text": "<p>Cotton lets air pass and absorbs moisture naturally, and the open pointelle structure leaves even more room for air to move. It is one of the lightest-feeling knits we make.</p>"
+          }
+        },
+        "pointelle_note_3": {
+          "type": "note",
+          "settings": {
+            "title": "The look",
+            "text": "<p>Feminine and timeless, with an easy, vintage charm. Small buttons and soft waistbands keep the details as delicate as the fabric itself. Aelia is knitted a little heavier, at 230 g, for a cosier feel.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "pointelle_note_1",
+        "pointelle_note_2",
+        "pointelle_note_3"
+      ],
+      "settings": {
+        "background": "vanilla",
+        "layout": "media-right",
+        "anchor": "cotton-pointelle",
+        "label": "Natural fibre",
+        "heading": "Cotton pointelle",
+        "tagline": "Delicate, airy and timeless.",
+        "composition_label": "Composition",
+        "composition": "100% cotton pointelle · 195 g Auri & Alba · 230 g Aelia",
+        "intro": "<p>Pointelle is not a fibre but a way of knitting. As the fabric is knitted, tiny stitches are moved aside to leave rows of small open eyelets, creating the delicate, lace-like pattern you can see and feel. We knit ours from pure cotton, a natural fibre that grows around the seeds of the cotton plant.</p>",
+        "video": "shopify://files/videos/neroli-story-auri-1.mp4",
+        "poster": "shopify://shop_images/neroli-auri-9804.jpg",
+        "detail": "shopify://shop_images/neroli-auri-9843.jpg",
+        "detail_caption": "Pointelle eyelets and button placket, Auri",
+        "editorial": "shopify://shop_images/neroli-dsc00513.jpg",
+        "pieces_label": "Wear it in",
+        "products": [
+          "auri-set-white-pointelle-1",
+          "alba-grey-pointelle-t-shirt",
+          "aelia-set-cream-pointelle"
+        ],
+        "link_label": "Explore the pieces",
+        "link_url": "/search?q=pointelle&type=product"
+      }
+    },
+    "modal": {
+      "type": "neroli-fabric-chapter",
+      "blocks": {
+        "modal_note_1": {
+          "type": "note",
+          "settings": {
+            "title": "How it feels",
+            "text": "<p>Exceptionally smooth, with a silky softness that feels like a second skin. Modal is also known for holding on to that softness well, wash after wash, when it is cared for gently.</p>"
+          }
+        },
+        "modal_note_2": {
+          "type": "note",
+          "settings": {
+            "title": "How it moves",
+            "text": "<p>Light and fluid, modal drapes rather than standing away from the body. You can see it in Nola's batwing sleeves and wide-leg pants, which fall in soft, liquid folds.</p>"
+          }
+        },
+        "modal_note_3": {
+          "type": "note",
+          "settings": {
+            "title": "Why it is perfect for lounging",
+            "text": "<p>It breathes comfortably and feels gentle on the skin, and with 5% spandex it gives just enough stretch for curling up, stretching out and everything in between, from slow mornings to deep sleep.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "modal_note_1",
+        "modal_note_2",
+        "modal_note_3"
+      ],
+      "settings": {
+        "background": "cotton",
+        "layout": "media-left",
+        "anchor": "modal",
+        "label": "Regenerated plant-derived fibre",
+        "heading": "Modal",
+        "tagline": "Silky, fluid and endlessly soft.",
+        "composition_label": "Composition",
+        "composition": "95% modal · 5% spandex",
+        "intro": "<p>Modal is made from cellulose, the natural building block of plants, most often taken from beech wood. The wood pulp is dissolved and spun into a fine, strong fibre, which is why modal is a regenerated, plant-derived fibre rather than a natural one.</p>",
+        "video": "shopify://files/videos/neroli-story-nola-2.mp4",
+        "poster": "shopify://shop_images/DSC00432.jpg",
+        "detail": "shopify://shop_images/DSC00408.jpg",
+        "detail_caption": "The soft fall of Nola",
+        "editorial": "shopify://shop_images/neroli-nola-portrait.jpg",
+        "pieces_label": "Wear it in",
+        "products": [
+          "nola-set-soft-beige"
+        ],
+        "link_label": "Explore the pieces",
+        "link_url": "shopify://products/nola-set-soft-beige"
+      }
+    },
+    "rib": {
+      "type": "neroli-fabric-chapter",
+      "blocks": {
+        "rib_note_1": {
+          "type": "note",
+          "settings": {
+            "title": "The texture",
+            "text": "<p>The fabric is knitted in a fine rib: delicate vertical lines that give Luma its subtle texture. Ribbed knits naturally stretch across the body, which is why they feel so easy to wear.</p>"
+          }
+        },
+        "rib_note_2": {
+          "type": "note",
+          "settings": {
+            "title": "How it feels",
+            "text": "<p>Soft and smooth, with a light, springy hand. With 8% spandex, the most stretch in our collection, Luma moves with you and gently returns to its shape.</p>"
+          }
+        },
+        "rib_note_3": {
+          "type": "note",
+          "settings": {
+            "title": "Why it works",
+            "text": "<p>A fitted button-front top and relaxed pants both stay comfortable, because the fabric adapts to the body instead of holding it in. Finished with a thin lace waistband detail and a soft satin drawstring.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "rib_note_1",
+        "rib_note_2",
+        "rib_note_3"
+      ],
+      "settings": {
+        "background": "oat",
+        "layout": "media-right",
+        "anchor": "cotton-ribbed-blend",
+        "label": "Natural & plant-derived blend",
+        "heading": "Cotton ribbed blend",
+        "tagline": "Fine-ribbed, flexible and close to the body.",
+        "composition_label": "Composition",
+        "composition": "46% cotton · 46% rayon · 8% spandex",
+        "intro": "<p>Luma is knitted from a considered blend of three fibres. Cotton, a natural fibre, brings softness and breathability. Rayon, a regenerated fibre made from plant cellulose, adds smoothness and fluidity. Spandex gives the knit its stretch and helps it spring back into shape.</p>",
+        "video": "shopify://files/videos/neroli-story-luma-blush-6.mp4",
+        "poster": "shopify://shop_images/DSC00089_83dd43e7-4e14-4f59-be8e-915751eeefba.jpg",
+        "detail": "shopify://shop_images/DSC00107_95d03935-bac4-432b-ab24-82af2496c612.jpg",
+        "detail_caption": "Fine rib and buttons, Luma Blush",
+        "editorial": "shopify://shop_images/neroli-dsc00008.jpg",
+        "pieces_label": "Wear it in",
+        "products": [
+          "auri-set-white-pointelle",
+          "luma-set-black"
+        ],
+        "link_label": "Explore the pieces",
+        "link_url": "/search?q=luma&type=product"
+      }
+    },
+    "cotton": {
+      "type": "neroli-fabric-chapter",
+      "blocks": {
+        "cotton_note_1": {
+          "type": "note",
+          "settings": {
+            "title": "How it feels",
+            "text": "<p>Crisp, cool and fresh, with the clean, natural hand only pure cotton has. It grows softer and more familiar the more it is worn and washed.</p>"
+          }
+        },
+        "cotton_note_2": {
+          "type": "note",
+          "settings": {
+            "title": "Why it breathes",
+            "text": "<p>Cotton fibres let air move freely and absorb moisture, so the fabric stays comfortable on warm nights and easy to wear all day.</p>"
+          }
+        },
+        "cotton_note_3": {
+          "type": "note",
+          "settings": {
+            "title": "Good to know",
+            "text": "<p>Zaya's cotton has no added stretch. For a relaxed, comfortable fit, we recommend choosing one size up.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "cotton_note_1",
+        "cotton_note_2",
+        "cotton_note_3"
+      ],
+      "settings": {
+        "background": "white",
+        "layout": "media-left",
+        "anchor": "pure-cotton",
+        "label": "Natural fibre",
+        "heading": "Pure cotton",
+        "tagline": "Fresh, light and made for every day.",
+        "composition_label": "Composition",
+        "composition": "100% cotton · 120 g",
+        "intro": "<p>Cotton is a natural fibre that grows as a soft, fluffy boll around the seeds of the cotton plant. It is picked, cleaned and spun into yarn, with nothing regenerated or blended in. Zaya is made from 100% cotton at a light 120 g.</p>",
+        "video": "shopify://files/videos/neroli-story-zaya-1.mp4",
+        "poster": "shopify://shop_images/neroli-zaya-portrait.jpg",
+        "detail": "shopify://shop_images/neroli-fabric-zaya-stripe.jpg",
+        "detail_caption": "Blue & white stripes with piped pocket, Zaya",
+        "editorial": "shopify://shop_images/neroli-longwear-zaya.jpg",
+        "pieces_label": "Wear it in",
+        "products": [
+          "zaya-set-blue-white-stripes"
+        ],
+        "link_label": "Explore the pieces",
+        "link_url": "shopify://products/zaya-set-blue-white-stripes"
+      }
+    },
+    "compare": {
+      "type": "neroli-fabric-compare",
+      "blocks": {
+        "f_bamboo": {
+          "type": "fabric",
+          "settings": {
+            "name": "Bamboo viscose",
+            "composition": "95% bamboo viscose · 5% spandex",
+            "worn_in": "Milu",
+            "link": "#bamboo-viscose",
+            "texture": "Smooth & cool",
+            "softness": 5,
+            "breathability": 4,
+            "stretch": 3,
+            "drape": 5
+          }
+        },
+        "f_pointelle": {
+          "type": "fabric",
+          "settings": {
+            "name": "Cotton pointelle",
+            "composition": "100% cotton",
+            "worn_in": "Auri · Alba · Aelia",
+            "link": "#cotton-pointelle",
+            "texture": "Delicate open knit",
+            "softness": 4,
+            "breathability": 5,
+            "stretch": 2,
+            "drape": 2
+          }
+        },
+        "f_modal": {
+          "type": "fabric",
+          "settings": {
+            "name": "Modal",
+            "composition": "95% modal · 5% spandex",
+            "worn_in": "Nola",
+            "link": "#modal",
+            "texture": "Silky & fluid",
+            "softness": 5,
+            "breathability": 4,
+            "stretch": 3,
+            "drape": 5
+          }
+        },
+        "f_rib": {
+          "type": "fabric",
+          "settings": {
+            "name": "Cotton ribbed blend",
+            "composition": "46% cotton · 46% rayon · 8% spandex",
+            "worn_in": "Luma",
+            "link": "#cotton-ribbed-blend",
+            "texture": "Fine rib, close to the body",
+            "softness": 4,
+            "breathability": 3,
+            "stretch": 5,
+            "drape": 3
+          }
+        },
+        "f_cotton": {
+          "type": "fabric",
+          "settings": {
+            "name": "Pure cotton",
+            "composition": "100% cotton",
+            "worn_in": "Zaya",
+            "link": "#pure-cotton",
+            "texture": "Light, crisp & airy",
+            "softness": 3,
+            "breathability": 5,
+            "stretch": 1,
+            "drape": 2
+          }
+        }
+      },
+      "block_order": [
+        "f_bamboo",
+        "f_pointelle",
+        "f_modal",
+        "f_rib",
+        "f_cotton"
+      ],
+      "settings": {
+        "background": "vanilla",
+        "anchor": "find-your-feel",
+        "label": "",
+        "heading": "Find your perfect feel.",
+        "text": "<p>Every Néroli fabric is soft, but each is soft in its own way. Compare how they feel, breathe, stretch and fall, and find the one that suits the way you like to rest.</p>",
+        "col_fabric": "Fabric",
+        "col_texture": "Texture",
+        "col_softness": "Softness",
+        "col_breathability": "Breathability",
+        "col_stretch": "Stretch",
+        "col_drape": "Drape",
+        "footnote": "A relative guide to how our fabrics compare with one another, based on their composition and how they wear. Not a laboratory measurement."
+      }
+    },
+    "closing": {
+      "type": "neroli-fabrics-closing",
+      "settings": {
+        "background": "pink",
+        "logo": "shopify://shop_images/neroli-logo-mark.png",
+        "heading": "Because comfort begins with what touches your skin.",
+        "signature": "Néroli — good night darling.",
+        "button_label": "Explore the collection",
+        "button_link": "shopify://collections/all"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "bamboo",
+    "pointelle",
+    "modal",
+    "rib",
+    "cotton",
+    "compare",
+    "closing"
+  ]
+}

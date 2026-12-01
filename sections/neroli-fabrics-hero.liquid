@@ -1,0 +1,142 @@
+{{ 'neroli-fabrics.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'neroli-fabrics.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign pillars = section.blocks | where: 'type', 'pillar'
+  assign jumps = section.blocks | where: 'type', 'jump'
+-%}
+
+<section class="n-section n-fab-hero n-section--{{ section.settings.background }}">
+  <div class="n-wrap">
+    <div class="n-fab-hero__grid">
+      <div class="n-fab-hero__text">
+        {%- if section.settings.logo != blank -%}
+          <div class="n-fab-mark" data-n-reveal>
+            {{ section.settings.logo | image_url: width: 160 | image_tag: loading: 'eager', alt: 'Néroli' }}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.label != blank -%}
+          <p class="n-label" data-n-reveal style="--n-delay: 60ms;">{{ section.settings.label }}</p>
+        {%- endif -%}
+        <h1 class="n-heading n-fab-hero__heading" data-n-reveal style="--n-delay: 120ms;">
+          {{- section.settings.heading -}}
+        </h1>
+        {%- if section.settings.subheading != blank -%}
+          <p class="n-fab-hero__sub" data-n-reveal style="--n-delay: 180ms;">{{ section.settings.subheading }}</p>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="n-body" data-n-reveal style="--n-delay: 240ms;">{{ section.settings.text }}</div>
+        {%- endif -%}
+
+        {%- if pillars.size > 0 -%}
+          <ul class="n-fab-pillars" role="list" data-n-reveal style="--n-delay: 300ms;">
+            {%- for block in pillars -%}
+              <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <div class="n-fab-hero__media">
+        <figure class="n-fab-hero__video n-media" data-n-reveal>
+          {%- if section.settings.video != blank -%}
+            {%- render 'neroli-fab-video', video: section.settings.video, poster: section.settings.poster -%}
+          {%- elsif section.settings.poster != blank -%}
+            {{ section.settings.poster | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: '(min-width: 990px) 30vw, 92vw', loading: 'eager', alt: section.settings.poster.alt }}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </figure>
+
+        <div class="n-fab-hero__details">
+          {%- if section.settings.image_1 != blank -%}
+            <figure class="n-fab-detail" data-n-reveal style="--n-delay: 140ms;">
+              <div class="n-media">
+                {{ section.settings.image_1 | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 16vw, 45vw', loading: 'eager', alt: section.settings.image_1.alt }}
+              </div>
+              {%- if section.settings.caption_1 != blank -%}<figcaption>{{ section.settings.caption_1 }}</figcaption>{%- endif -%}
+            </figure>
+          {%- endif -%}
+          {%- if section.settings.image_2 != blank -%}
+            <figure class="n-fab-detail" data-n-reveal style="--n-delay: 240ms;">
+              <div class="n-media">
+                {{ section.settings.image_2 | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 16vw, 45vw', loading: 'lazy', alt: section.settings.image_2.alt }}
+              </div>
+              {%- if section.settings.caption_2 != blank -%}<figcaption>{{ section.settings.caption_2 }}</figcaption>{%- endif -%}
+            </figure>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+
+    {%- if jumps.size > 0 -%}
+      <nav class="n-fab-index" aria-label="{{ section.settings.index_label | default: 'Fabrics' | escape }}" data-n-reveal>
+        {%- if section.settings.index_label != blank -%}
+          <span class="n-label">{{ section.settings.index_label }}</span>
+        {%- endif -%}
+        <ul role="list">
+          {%- for block in jumps -%}
+            <li {{ block.shopify_attributes }}>
+              <a href="#{{ block.settings.anchor | handleize }}" data-n-fab-jump>
+                <span class="n-fab-index__name">{{ block.settings.label }}</span>
+                {%- if block.settings.note != blank -%}<span class="n-fab-index__note">{{ block.settings.note }}</span>{%- endif -%}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Néroli fabrics opening",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "cotton", "label": "Cotton white" },
+        { "value": "white", "label": "Pure white" },
+        { "value": "vanilla", "label": "Vanilla milk" },
+        { "value": "pink", "label": "Muted blush" }
+      ],
+      "default": "cotton"
+    },
+    { "type": "image_picker", "id": "logo", "label": "Logo mark" },
+    { "type": "text", "id": "label", "label": "Label", "default": "The fabric journal" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The art of feeling good." },
+    { "type": "text", "id": "subheading", "label": "Italic line", "default": "Beautiful fabrics. Thoughtfully chosen. Made to feel like a second skin." },
+    { "type": "richtext", "id": "text", "label": "Philosophy" },
+    { "type": "header", "content": "Media" },
+    { "type": "video", "id": "video", "label": "Video", "info": "Vertical videos work best. Plays muted on a loop once it is on screen." },
+    { "type": "image_picker", "id": "poster", "label": "Image", "info": "Shown before the video plays, or instead of it." },
+    { "type": "image_picker", "id": "image_1", "label": "Fabric close-up 1" },
+    { "type": "text", "id": "caption_1", "label": "Caption 1" },
+    { "type": "image_picker", "id": "image_2", "label": "Fabric close-up 2" },
+    { "type": "text", "id": "caption_2", "label": "Caption 2" },
+    { "type": "header", "content": "Fabric index" },
+    { "type": "text", "id": "index_label", "label": "Index label", "default": "Our fabrics" }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Philosophy point",
+      "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Softness first" }]
+    },
+    {
+      "type": "jump",
+      "name": "Fabric link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Fabric", "default": "Bamboo viscose" },
+        { "type": "text", "id": "note", "label": "Worn in", "default": "Milu" },
+        { "type": "text", "id": "anchor", "label": "Link to fabric section", "info": "Matches the 'Section link name' of a fabric section.", "default": "bamboo-viscose" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Néroli fabrics opening" }]
+}
+{% endschema %}

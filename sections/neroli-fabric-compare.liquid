@@ -1,0 +1,123 @@
+{{ 'neroli-fabrics.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign anchor = section.settings.anchor | default: 'find-your-feel' | handleize
+  assign scale = '1,2,3,4,5' | split: ','
+-%}
+
+<section id="{{ anchor }}" class="n-section n-fab-compare n-section--{{ section.settings.background }}">
+  <div class="n-wrap">
+    <div class="n-fab-compare__head">
+      {%- if section.settings.label != blank -%}
+        <p class="n-label" data-n-reveal>{{ section.settings.label }}</p>
+      {%- endif -%}
+      <h2 class="n-heading" data-n-reveal style="--n-delay: 60ms;">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="n-body" data-n-reveal style="--n-delay: 120ms;">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    <div class="n-fab-compare__scroll" data-n-reveal style="--n-delay: 160ms;">
+      <table class="n-fab-table">
+        <thead>
+          <tr>
+            <th scope="col">{{ section.settings.col_fabric }}</th>
+            <th scope="col">{{ section.settings.col_texture }}</th>
+            <th scope="col">{{ section.settings.col_softness }}</th>
+            <th scope="col">{{ section.settings.col_breathability }}</th>
+            <th scope="col">{{ section.settings.col_stretch }}</th>
+            <th scope="col">{{ section.settings.col_drape }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr {{ block.shopify_attributes }}>
+              <th scope="row">
+                {%- if block.settings.link != blank -%}
+                  <a href="{{ block.settings.link }}" {% if block.settings.link contains '#' %}data-n-fab-jump{% endif %}>{{ block.settings.name }}</a>
+                {%- else -%}
+                  {{ block.settings.name }}
+                {%- endif -%}
+                {%- if block.settings.composition != blank -%}<span class="n-fab-table__comp">{{ block.settings.composition }}</span>{%- endif -%}
+                {%- if block.settings.worn_in != blank -%}<span class="n-fab-table__worn">{{ block.settings.worn_in }}</span>{%- endif -%}
+              </th>
+              <td data-label="{{ section.settings.col_texture | escape }}">{{ block.settings.texture }}</td>
+              {%- assign qualities = 'softness,breathability,stretch,drape' | split: ',' -%}
+              {%- for q in qualities -%}
+                {%- liquid
+                  assign value = block.settings[q]
+                  assign col_key = 'col_' | append: q
+                  assign col_name = section.settings[col_key]
+                -%}
+                <td data-label="{{ col_name | escape }}">
+                  <span class="n-fab-meter" role="img" aria-label="{{ col_name | escape }}: {{ value }} / 5">
+                    {%- for i in scale -%}
+                      {%- assign n = i | plus: 0 -%}
+                      <span{% if n <= value %} class="is-on"{% endif %}></span>
+                    {%- endfor -%}
+                  </span>
+                </td>
+              {%- endfor -%}
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+
+    {%- if section.settings.footnote != blank -%}
+      <p class="n-small n-fab-compare__note">{{ section.settings.footnote }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Néroli fabric guide",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        { "value": "cotton", "label": "Cotton white" },
+        { "value": "white", "label": "Pure white" },
+        { "value": "vanilla", "label": "Vanilla milk" },
+        { "value": "oat", "label": "Soft oat" },
+        { "value": "pink", "label": "Muted blush" }
+      ],
+      "default": "vanilla"
+    },
+    { "type": "text", "id": "anchor", "label": "Section link name", "default": "find-your-feel" },
+    { "type": "text", "id": "label", "label": "Label" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find your perfect feel." },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "header", "content": "Column names" },
+    { "type": "text", "id": "col_fabric", "label": "Fabric", "default": "Fabric" },
+    { "type": "text", "id": "col_texture", "label": "Texture", "default": "Texture" },
+    { "type": "text", "id": "col_softness", "label": "Softness", "default": "Softness" },
+    { "type": "text", "id": "col_breathability", "label": "Breathability", "default": "Breathability" },
+    { "type": "text", "id": "col_stretch", "label": "Stretch", "default": "Stretch" },
+    { "type": "text", "id": "col_drape", "label": "Drape", "default": "Drape" },
+    { "type": "text", "id": "footnote", "label": "Footnote" }
+  ],
+  "blocks": [
+    {
+      "type": "fabric",
+      "name": "Fabric",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Fabric", "default": "Fabric" },
+        { "type": "text", "id": "composition", "label": "Composition" },
+        { "type": "text", "id": "worn_in", "label": "Worn in" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "texture", "label": "Texture" },
+        { "type": "range", "id": "softness", "label": "Softness", "min": 1, "max": 5, "step": 1, "default": 4 },
+        { "type": "range", "id": "breathability", "label": "Breathability", "min": 1, "max": 5, "step": 1, "default": 4 },
+        { "type": "range", "id": "stretch", "label": "Stretch", "min": 1, "max": 5, "step": 1, "default": 3 },
+        { "type": "range", "id": "drape", "label": "Drape", "min": 1, "max": 5, "step": 1, "default": 3 }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Néroli fabric guide" }]
+}
+{% endschema %}
