@@ -1,0 +1,46 @@
+/* Néroli — monogram placeholder that fills while a product photo loads */
+.n-imgload { position: relative; }
+
+.n-imgload__logo {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--n-vanilla, #F5F1E9);
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.n-imgload--done .n-imgload__logo { opacity: 0; }
+
+.n-imgload__logo i {
+  position: absolute;
+  width: clamp(28px, 14%, 56px);
+  aspect-ratio: 240 / 251;
+  background: var(--n-ink, #2C2E3C);
+  -webkit-mask: var(--n-logo-mark) center / contain no-repeat;
+  mask: var(--n-logo-mark) center / contain no-repeat;
+}
+
+.n-imgload__logo i:first-child { opacity: 0.14; }
+
+.n-imgload__logo i:last-child {
+  clip-path: inset(100% 0 0 0);
+  animation: n-imgload-fill 1.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.n-imgload--done .n-imgload__logo i:last-child {
+  animation: none;
+  clip-path: inset(0 0 0 0);
+}
+
+@keyframes n-imgload-fill {
+  0% { clip-path: inset(100% 0 0 0); }
+  70%, 100% { clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .n-imgload__logo i:last-child { animation: none; clip-path: inset(0 0 0 0); opacity: 0.5; }
+}

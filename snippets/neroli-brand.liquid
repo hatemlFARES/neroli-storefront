@@ -24,6 +24,7 @@
     --n-ink: {{ settings.color_palette.foreground | default: '#2C2E3C' }};
     --n-ink-soft: color-mix(in srgb, var(--n-ink) 74%, transparent);
     --n-border: #DEDBD8;
+    --n-logo-mark: url('{{ 'neroli-logo-mark.png' | file_url }}');
 
     --n-serif: var(--font-heading--family, 'Cormorant Garamond', Georgia, serif);
     --n-serif-weight: 500;
@@ -56,4 +57,6 @@
   document.documentElement.classList.add('n-js');
 </script>
 {{ 'neroli-brand.css' | asset_url | stylesheet_tag }}
+{{ 'neroli-imgload.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'neroli-brand.js' | asset_url }}" defer></script>
+<script src="{{ 'neroli-imgload.js' | asset_url }}" defer></script>
