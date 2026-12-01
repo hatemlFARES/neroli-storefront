@@ -5,7 +5,7 @@ Source: Desktop set folders, compressed to 720p, uploaded 2026-12-01 as neroli-s
 | Product | Videos |
 |---|---|
 | Aelia Set – Cream Pointelle | aelia-1..5 |
-| Auri Set – White Pointelle | auri-1..4 (2 and 4 are landscape) |
+| Auri Set – White Pointelle | auri-1..4 (3 and 4 are landscape) |
 | Luma set - Black | luma-black-1..4 |
 | Luma set - Blush | luma-blush-1,2,3, luma-black-1 (same clip as in Black folder), luma-blush-5,6 |
 | milu set | milu-1..4 |
