@@ -1,0 +1,44 @@
+{%- doc -%}
+  One round story bubble for the Néroli story videos block.
+
+  @param {object} video - Shopify video
+  @param {string} [label] - Caption under the bubble
+  @param {number} index
+{%- enddoc -%}
+
+{%- liquid
+  assign src = ''
+  assign best = 0
+  for s in video.sources
+    if s.format == 'mp4' and s.height <= 1080 and s.height > best
+      assign src = s.url
+      assign best = s.height
+    endif
+  endfor
+  if src == blank
+    assign src = video.sources.first.url
+  endif
+  assign poster = video.preview_image | image_url: width: 1080
+-%}
+
+{%- if src != blank -%}
+  <li>
+    <button
+      type="button"
+      class="n-stories__bubble"
+      data-src="{{ src }}"
+      data-poster="{{ poster }}"
+      data-label="{{ label | escape }}"
+      aria-label="Play video{% if label != blank %}: {{ label | escape }}{% endif %}"
+    >
+      <span class="n-stories__ring">
+        {%- if video.preview_image -%}
+          {{ video.preview_image | image_url: width: 240, height: 240, crop: 'center' | image_tag: loading: 'lazy', alt: '' }}
+        {%- endif -%}
+      </span>
+      {%- if label != blank -%}
+        <span class="n-stories__label">{{ label }}</span>
+      {%- endif -%}
+    </button>
+  </li>
+{%- endif -%}

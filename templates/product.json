@@ -297,6 +297,22 @@
                 "fit_label": "Fit & Measurement",
                 "open_first": false
               }
+            },
+            "neroli_stories": {
+              "type": "neroli-video-stories",
+              "settings": {
+                "heading": "",
+                "size": 84,
+                "ring_color": "#2C2E3C",
+                "video_1": "shopify://files/videos/neroli-hero-mobile.mp4",
+                "label_1": "Night in",
+                "video_2": "shopify://files/videos/neroli-hero-winter.mp4",
+                "label_2": "Winter",
+                "video_3": "shopify://files/videos/neroli-hero-opening-scene.mp4",
+                "label_3": "Néroli",
+                "video_4": "shopify://files/videos/neroli-hero-picnic-12s.mp4",
+                "label_4": "Picnic"
+              }
             }
           },
           "block_order": [
@@ -306,6 +322,7 @@
             "variant_picker_R3rGDr",
             "neroli_stock",
             "buy_buttons_eYQEYi",
+            "neroli_stories",
             "neroli_accordion"
           ]
         }
