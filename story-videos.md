@@ -18,3 +18,4 @@ The block's own default video slots are empty, so products without videos show n
 ## Product photo fixes (2026-12-01)
 - Auri: new main photo neroli-auri-main.jpg (DSC09822 cropped 2:3); old main DSC09802 detached from product (still in Files).
 - Zaya: square DSC09744 replaced in position 2 by neroli-zaya-portrait.jpg (same photo cropped 2:3); square detached (still in Files).
+- Auri (later same day): full gallery rebuilt as 7 uniform 2000x3000 photos in order front (DSC09822), full length (09804), side (09817), back (09811), top detail (09825), back detail (09830), fabric (09843). 09804/09811/09817 were narrower than 2:3, so the studio backdrop was extended at the sides (blurred blend). Old Auri photos 09802/09817/09825/09830/09839 detached (still in Files).
