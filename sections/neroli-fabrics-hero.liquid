@@ -37,8 +37,8 @@
         {%- endif -%}
       </div>
 
-      <div class="n-fab-hero__media">
-        <figure class="n-fab-hero__video n-media" data-n-reveal>
+      <div class="n-fab-hero__media n-fab__media">
+        <figure class="n-fab__main n-media" data-n-reveal>
           {%- if section.settings.video != blank -%}
             {%- render 'neroli-fab-video', video: section.settings.video, poster: section.settings.poster -%}
           {%- elsif section.settings.poster != blank -%}
@@ -48,24 +48,23 @@
           {%- endif -%}
         </figure>
 
-        <div class="n-fab-hero__details">
-          {%- if section.settings.image_1 != blank -%}
-            <figure class="n-fab-detail" data-n-reveal style="--n-delay: 140ms;">
-              <div class="n-media">
-                {{ section.settings.image_1 | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 16vw, 45vw', loading: 'eager', alt: section.settings.image_1.alt }}
-              </div>
-              {%- if section.settings.caption_1 != blank -%}<figcaption>{{ section.settings.caption_1 }}</figcaption>{%- endif -%}
-            </figure>
-          {%- endif -%}
-          {%- if section.settings.image_2 != blank -%}
-            <figure class="n-fab-detail" data-n-reveal style="--n-delay: 240ms;">
-              <div class="n-media">
-                {{ section.settings.image_2 | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 16vw, 45vw', loading: 'lazy', alt: section.settings.image_2.alt }}
-              </div>
-              {%- if section.settings.caption_2 != blank -%}<figcaption>{{ section.settings.caption_2 }}</figcaption>{%- endif -%}
-            </figure>
-          {%- endif -%}
-        </div>
+        {%- if section.settings.image_1 != blank -%}
+          <figure class="n-fab__tile n-media" data-n-reveal style="--n-delay: 140ms;">
+            {{ section.settings.image_1 | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 18vw, 45vw', loading: 'eager', alt: section.settings.image_1.alt }}
+          </figure>
+        {%- endif -%}
+        {%- if section.settings.image_2 != blank -%}
+          <figure class="n-fab__tile n-media" data-n-reveal style="--n-delay: 240ms;">
+            {{ section.settings.image_2 | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 18vw, 45vw', loading: 'lazy', alt: section.settings.image_2.alt }}
+          </figure>
+        {%- endif -%}
+        {%- if section.settings.caption_1 != blank or section.settings.caption_2 != blank -%}
+          <p class="n-fab__caption">
+            {{- section.settings.caption_1 -}}
+            {%- if section.settings.caption_1 != blank and section.settings.caption_2 != blank %} · {% endif -%}
+            {{- section.settings.caption_2 -}}
+          </p>
+        {%- endif -%}
       </div>
     </div>
 
@@ -104,7 +103,7 @@
         { "value": "vanilla", "label": "Vanilla milk" },
         { "value": "pink", "label": "Muted blush" }
       ],
-      "default": "cotton"
+      "default": "white"
     },
     { "type": "image_picker", "id": "logo", "label": "Logo mark" },
     { "type": "text", "id": "label", "label": "Label", "default": "The fabric journal" },

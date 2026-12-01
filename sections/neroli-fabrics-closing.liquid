@@ -1,7 +1,7 @@
 {{ 'neroli-fabrics.css' | asset_url | stylesheet_tag }}
 
 <section class="n-section n-fab-close n-section--{{ section.settings.background }}">
-  <div class="n-wrap">
+  <div class="n-wrap n-fab-rule">
     <div class="n-fab-close__inner">
       {%- if section.settings.logo != blank -%}
         <div class="n-fab-mark" data-n-reveal>
@@ -38,7 +38,7 @@
         { "value": "vanilla", "label": "Vanilla milk" },
         { "value": "pink", "label": "Muted blush" }
       ],
-      "default": "pink"
+      "default": "white"
     },
     { "type": "image_picker", "id": "logo", "label": "Logo mark" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Because comfort begins with what touches your skin." },

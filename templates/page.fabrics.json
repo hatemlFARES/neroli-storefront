@@ -89,7 +89,7 @@
         "jump_compare"
       ],
       "settings": {
-        "background": "cotton",
+        "background": "white",
         "logo": "shopify://shop_images/neroli-logo-mark.png",
         "label": "The fabric journal",
         "heading": "The art of feeling good.",
@@ -188,7 +188,7 @@
         "pointelle_note_3"
       ],
       "settings": {
-        "background": "vanilla",
+        "background": "white",
         "layout": "media-right",
         "anchor": "cotton-pointelle",
         "label": "Natural fibre",
@@ -243,7 +243,7 @@
         "modal_note_3"
       ],
       "settings": {
-        "background": "cotton",
+        "background": "white",
         "layout": "media-left",
         "anchor": "modal",
         "label": "Regenerated plant-derived fibre",
@@ -296,7 +296,7 @@
         "rib_note_3"
       ],
       "settings": {
-        "background": "oat",
+        "background": "white",
         "layout": "media-right",
         "anchor": "cotton-ribbed-blend",
         "label": "Natural & plant-derived blend",
@@ -454,7 +454,7 @@
         "f_cotton"
       ],
       "settings": {
-        "background": "vanilla",
+        "background": "white",
         "anchor": "find-your-feel",
         "label": "",
         "heading": "Find your perfect feel.",
@@ -465,13 +465,14 @@
         "col_breathability": "Breathability",
         "col_stretch": "Stretch",
         "col_drape": "Drape",
-        "footnote": "A relative guide to how our fabrics compare with one another, based on their composition and how they wear. Not a laboratory measurement."
+        "footnote": "A relative guide to how our fabrics compare with one another, based on their composition and how they wear. Not a laboratory measurement.",
+        "legend": "More dots, more of that quality."
       }
     },
     "closing": {
       "type": "neroli-fabrics-closing",
       "settings": {
-        "background": "pink",
+        "background": "white",
         "logo": "shopify://shop_images/neroli-logo-mark.png",
         "heading": "Because comfort begins with what touches your skin.",
         "signature": "Néroli — good night darling.",

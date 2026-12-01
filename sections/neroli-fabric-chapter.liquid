@@ -13,7 +13,7 @@
   aria-labelledby="{{ anchor }}-title"
 >
   <div class="n-wrap">
-    <div class="n-fab__grid">
+    <div class="n-fab__grid n-fab-rule">
       <div class="n-fab__media">
         <figure class="n-fab__main n-media" data-n-reveal>
           {%- if section.settings.video != blank -%}
@@ -25,23 +25,19 @@
           {%- endif -%}
         </figure>
 
-        <div class="n-fab__stack">
-          {%- if section.settings.detail != blank -%}
-            <figure class="n-fab-detail n-fab__detail" data-n-reveal style="--n-delay: 120ms;">
-              <div class="n-media">
-                {{ section.settings.detail | image_url: width: 900 | image_tag: widths: '300, 500, 700, 900', sizes: '(min-width: 990px) 18vw, 45vw', loading: 'lazy', alt: section.settings.detail.alt }}
-              </div>
-              {%- if section.settings.detail_caption != blank -%}<figcaption>{{ section.settings.detail_caption }}</figcaption>{%- endif -%}
-            </figure>
-          {%- endif -%}
-          {%- if section.settings.editorial != blank -%}
-            <figure class="n-fab-detail n-fab__editorial" data-n-reveal style="--n-delay: 220ms;">
-              <div class="n-media">
-                {{ section.settings.editorial | image_url: width: 900 | image_tag: widths: '300, 500, 700, 900', sizes: '(min-width: 990px) 18vw, 45vw', loading: 'lazy', alt: section.settings.editorial.alt }}
-              </div>
-            </figure>
-          {%- endif -%}
-        </div>
+        {%- if section.settings.detail != blank -%}
+          <figure class="n-fab__tile n-media" data-n-reveal style="--n-delay: 120ms;">
+            {{ section.settings.detail | image_url: width: 900 | image_tag: widths: '300, 500, 700, 900', sizes: '(min-width: 990px) 20vw, 45vw', loading: 'lazy', alt: section.settings.detail.alt }}
+          </figure>
+        {%- endif -%}
+        {%- if section.settings.editorial != blank -%}
+          <figure class="n-fab__tile n-media" data-n-reveal style="--n-delay: 220ms;">
+            {{ section.settings.editorial | image_url: width: 900 | image_tag: widths: '300, 500, 700, 900', sizes: '(min-width: 990px) 20vw, 45vw', loading: 'lazy', alt: section.settings.editorial.alt }}
+          </figure>
+        {%- endif -%}
+        {%- if section.settings.detail_caption != blank -%}
+          <p class="n-fab__caption">{{ section.settings.detail_caption }}</p>
+        {%- endif -%}
       </div>
 
       <div class="n-fab__text">
@@ -133,7 +129,7 @@
         { "value": "oat", "label": "Soft oat" },
         { "value": "pink", "label": "Muted blush" }
       ],
-      "default": "cotton"
+      "default": "white"
     },
     {
       "type": "select",
