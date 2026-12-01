@@ -1,5 +1,17 @@
 {
   "sections": {
+    "neroli_loader": {
+      "type": "neroli-product-loader",
+      "settings": {
+        "enable": true,
+        "logo": "shopify://shop_images/neroli-logo-mark.png",
+        "background": "#FCFBFA",
+        "color": "#2C2E3C",
+        "size": 72,
+        "min_time": 900,
+        "label": "Loading"
+      }
+    },
     "main": {
       "type": "product-information",
       "blocks": {
@@ -457,6 +469,7 @@
     }
   },
   "order": [
+    "neroli_loader",
     "main",
     "product_recommendations_qggXJq"
   ]

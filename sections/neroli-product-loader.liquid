@@ -1,0 +1,85 @@
+{%- comment -%}
+  Néroli logo loader for product pages: the monogram fills from the bottom up
+  until the first product photo has loaded, then the page fades in.
+{%- endcomment -%}
+{%- if section.settings.enable -%}
+  {%- if section.settings.logo != blank -%}
+    {%- assign logo_url = section.settings.logo | image_url: width: 240 -%}
+  {%- else -%}
+    {%- assign logo_url = 'neroli-logo-mark.png' | file_url -%}
+  {%- endif -%}
+  <link rel="preload" as="image" href="{{ logo_url }}">
+  <style>
+    .n-loader{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:var(--n-loader-bg);transition:opacity .6s ease,visibility 0s linear .6s}
+    .n-loader.is-done{opacity:0;visibility:hidden}
+    .n-loader__mark{position:relative;width:var(--n-loader-size);aspect-ratio:240/251}
+    .n-loader__base,.n-loader__fill{position:absolute;inset:0;background:var(--n-loader-color);-webkit-mask:var(--n-loader-logo) center/contain no-repeat;mask:var(--n-loader-logo) center/contain no-repeat}
+    .n-loader__base{opacity:.14}
+    .n-loader__fill{clip-path:inset(100% 0 0 0);animation:n-loader-fill 1.6s cubic-bezier(.45,0,.25,1) infinite}
+    .n-loader.is-done .n-loader__fill{animation:none;clip-path:inset(0 0 0 0);transition:clip-path .25s ease}
+    @keyframes n-loader-fill{0%{clip-path:inset(100% 0 0 0)}70%,100%{clip-path:inset(0 0 0 0)}}
+    @media (prefers-reduced-motion:reduce){.n-loader__fill{animation:none;clip-path:inset(0 0 0 0);opacity:.6}}
+  </style>
+  <div
+    class="n-loader"
+    id="NeroliLoader"
+    role="status"
+    aria-label="{{ section.settings.label | escape }}"
+    data-min="{{ section.settings.min_time }}"
+    style="--n-loader-logo:url('{{ logo_url }}');--n-loader-bg:{{ section.settings.background }};--n-loader-color:{{ section.settings.color }};--n-loader-size:{{ section.settings.size }}px;"
+  >
+    <div class="n-loader__mark" aria-hidden="true">
+      <span class="n-loader__base"></span>
+      <span class="n-loader__fill"></span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('NeroliLoader');
+      if (!el) return;
+      if (window.Shopify && window.Shopify.designMode) { el.remove(); return; }
+      document.body.appendChild(el);
+      var start = performance.now();
+      var min = parseInt(el.getAttribute('data-min'), 10) || 900;
+      var done = false;
+      function finish() {
+        if (done) return;
+        done = true;
+        var wait = Math.max(0, min - (performance.now() - start));
+        setTimeout(function () {
+          el.classList.add('is-done');
+          setTimeout(function () { el.remove(); }, 800);
+        }, wait);
+      }
+      function watchPhoto() {
+        var img = document.querySelector('main media-gallery img, main .product-media img, main [class*="product-media"] img');
+        if (!img) return;
+        if (img.complete && img.naturalWidth) { finish(); return; }
+        img.addEventListener('load', finish, { once: true });
+        img.addEventListener('error', finish, { once: true });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchPhoto);
+      else watchPhoto();
+      window.addEventListener('load', finish);
+      window.addEventListener('pageshow', function (e) { if (e.persisted) { done = false; el.remove(); } });
+      setTimeout(finish, 4000);
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Néroli logo loader",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "paragraph", "content": "Shows the Néroli monogram filling up while the product photos load. Hidden in the theme editor." },
+    { "type": "checkbox", "id": "enable", "label": "Show loader", "default": true },
+    { "type": "image_picker", "id": "logo", "label": "Logo (transparent PNG)" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#FCFBFA" },
+    { "type": "color", "id": "color", "label": "Logo color", "default": "#2C2E3C" },
+    { "type": "range", "id": "size", "label": "Logo size", "min": 40, "max": 160, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "min_time", "label": "Minimum time on screen", "min": 300, "max": 2000, "step": 100, "unit": "ms", "default": 900 },
+    { "type": "text", "id": "label", "label": "Screen reader text", "default": "Loading" }
+  ]
+}
+{% endschema %}
