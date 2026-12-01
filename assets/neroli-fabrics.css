@@ -63,12 +63,18 @@
   .n-fab__caption { grid-column: 1 / -1; grid-row: 3; }
 }
 
-/* ---------- Opening ---------- */
+/* ---------- Opening: centred title, three-image band, philosophy ---------- */
 
-.n-fab-hero__grid {
-  display: grid;
-  gap: clamp(32px, 4vw, 48px);
+.n-fab-hero__head {
+  max-width: 44em;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
+
+.n-fab-hero .n-fab-mark { width: 44px; margin-bottom: 22px; }
 
 .n-fab-hero__heading { font-size: var(--n-fs-h1); line-height: 1.06; }
 
@@ -76,32 +82,78 @@
   font-family: var(--n-serif);
   font-style: italic;
   font-size: var(--n-fs-h4);
-  line-height: 1.35;
+  line-height: 1.4;
   color: var(--n-ink);
   margin: 14px 0 0;
-  max-width: 26em;
+  max-width: 28em;
 }
 
-.n-fab-hero .n-body { margin-top: 20px; }
+.n-fab-hero__band {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: clamp(32px, 4.5vw, 56px);
+}
+
+.n-fab-hero__center { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 4 / 5; margin: 0; }
+.n-fab-hero__side { margin: 0; aspect-ratio: 3 / 4; }
+
+.n-fab-hero__caption {
+  margin: 12px 0 0;
+  text-align: center;
+  font-family: var(--n-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--n-ink-soft);
+}
+
+.n-fab-hero__intro {
+  max-width: 40em;
+  margin: clamp(36px, 4.5vw, 56px) auto 0;
+  text-align: center;
+}
+
+.n-fab-hero__intro .n-body { max-width: none; margin: 0; font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.0625rem); }
 
 .n-fab-pillars {
   list-style: none;
   margin: 28px 0 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-top: 1px solid var(--n-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 0;
 }
 
 .n-fab-pillars li {
-  padding: 12px 12px 12px 0;
-  border-bottom: 1px solid var(--n-border);
+  padding-inline: 16px;
+  border-inline-start: 1px solid var(--n-border);
   font-family: var(--n-sans);
   font-size: var(--n-fs-label);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  line-height: 1.5;
+  line-height: 1.6;
   color: var(--n-ink);
+}
+
+.n-fab-pillars li:first-child { border-inline-start: 0; }
+
+@media (min-width: 990px) {
+  .n-fab-hero__band {
+    grid-template-columns: 1fr 1.25fr 1fr;
+    align-items: end;
+  }
+  .n-fab-hero__side,
+  .n-fab-hero__center { grid-row: 1; grid-column: auto; }
+  /* Same 3:4 frame everywhere; the narrower side columns make the side photos sit a little lower. */
+  .n-fab-hero__center,
+  .n-fab-hero__side { aspect-ratio: 3 / 4; }
+}
+
+@media (max-width: 749px) {
+  .n-fab-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--n-border); }
+  .n-fab-pillars li { padding: 12px 8px; border: 0; border-bottom: 1px solid var(--n-border); }
+  .n-fab-pillars li:nth-child(odd) { border-inline-end: 1px solid var(--n-border); }
 }
 
 /* Fabric index */
@@ -111,6 +163,7 @@
   padding-top: 14px;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px 32px;
 }
 
@@ -157,16 +210,6 @@
 @media (max-width: 749px) {
   .n-fab-index { flex-direction: column; align-items: flex-start; }
   .n-fab-index ul { width: 100%; }
-}
-
-@media (min-width: 990px) {
-  .n-fab-hero__grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: var(--n-col-gap);
-    align-items: center;
-  }
-  .n-fab-hero__text { grid-column: 1 / span 5; }
-  .n-fab-hero__media { grid-column: 7 / -1; }
 }
 
 /* ---------- Fabric chapter ---------- */

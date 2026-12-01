@@ -8,64 +8,63 @@
 
 <section class="n-section n-fab-hero n-section--{{ section.settings.background }}">
   <div class="n-wrap">
-    <div class="n-fab-hero__grid">
-      <div class="n-fab-hero__text">
-        {%- if section.settings.logo != blank -%}
-          <div class="n-fab-mark" data-n-reveal>
-            {{ section.settings.logo | image_url: width: 160 | image_tag: loading: 'eager', alt: 'Néroli' }}
-          </div>
-        {%- endif -%}
-        {%- if section.settings.label != blank -%}
-          <p class="n-label" data-n-reveal style="--n-delay: 60ms;">{{ section.settings.label }}</p>
-        {%- endif -%}
-        <h1 class="n-heading n-fab-hero__heading" data-n-reveal style="--n-delay: 120ms;">
-          {{- section.settings.heading -}}
-        </h1>
-        {%- if section.settings.subheading != blank -%}
-          <p class="n-fab-hero__sub" data-n-reveal style="--n-delay: 180ms;">{{ section.settings.subheading }}</p>
-        {%- endif -%}
-        {%- if section.settings.text != blank -%}
-          <div class="n-body" data-n-reveal style="--n-delay: 240ms;">{{ section.settings.text }}</div>
-        {%- endif -%}
+    <header class="n-fab-hero__head">
+      {%- if section.settings.logo != blank -%}
+        <div class="n-fab-mark" data-n-reveal>
+          {{ section.settings.logo | image_url: width: 160 | image_tag: loading: 'eager', alt: 'Néroli' }}
+        </div>
+      {%- endif -%}
+      {%- if section.settings.label != blank -%}
+        <p class="n-label" data-n-reveal style="--n-delay: 60ms;">{{ section.settings.label }}</p>
+      {%- endif -%}
+      <h1 class="n-heading n-fab-hero__heading" data-n-reveal style="--n-delay: 120ms;">
+        {{- section.settings.heading -}}
+      </h1>
+      {%- if section.settings.subheading != blank -%}
+        <p class="n-fab-hero__sub" data-n-reveal style="--n-delay: 180ms;">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+    </header>
 
-        {%- if pillars.size > 0 -%}
-          <ul class="n-fab-pillars" role="list" data-n-reveal style="--n-delay: 300ms;">
-            {%- for block in pillars -%}
-              <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
-            {%- endfor -%}
-          </ul>
-        {%- endif -%}
-      </div>
-
-      <div class="n-fab-hero__media n-fab__media">
-        <figure class="n-fab__main n-media" data-n-reveal>
-          {%- if section.settings.video != blank -%}
-            {%- render 'neroli-fab-video', video: section.settings.video, poster: section.settings.poster -%}
-          {%- elsif section.settings.poster != blank -%}
-            {{ section.settings.poster | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: '(min-width: 990px) 30vw, 92vw', loading: 'eager', alt: section.settings.poster.alt }}
-          {%- else -%}
-            {{ 'lifestyle-1' | placeholder_svg_tag }}
-          {%- endif -%}
+    <div class="n-fab-hero__band">
+      {%- if section.settings.image_1 != blank -%}
+        <figure class="n-fab-hero__side n-media" data-n-reveal style="--n-delay: 120ms;">
+          {{ section.settings.image_1 | image_url: width: 900 | image_tag: widths: '300, 500, 700, 900', sizes: '(min-width: 990px) 28vw, 46vw', loading: 'eager', alt: section.settings.image_1.alt }}
         </figure>
+      {%- endif -%}
+      <figure class="n-fab-hero__center n-media" data-n-reveal>
+        {%- if section.settings.video != blank -%}
+          {%- render 'neroli-fab-video', video: section.settings.video, poster: section.settings.poster -%}
+        {%- elsif section.settings.poster != blank -%}
+          {{ section.settings.poster | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: '(min-width: 990px) 36vw, 92vw', loading: 'eager', alt: section.settings.poster.alt }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag }}
+        {%- endif -%}
+      </figure>
+      {%- if section.settings.image_2 != blank -%}
+        <figure class="n-fab-hero__side n-media" data-n-reveal style="--n-delay: 200ms;">
+          {{ section.settings.image_2 | image_url: width: 900 | image_tag: widths: '300, 500, 700, 900', sizes: '(min-width: 990px) 28vw, 46vw', loading: 'eager', alt: section.settings.image_2.alt }}
+        </figure>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.caption_1 != blank or section.settings.caption_2 != blank -%}
+      <p class="n-fab-hero__caption">
+        {{- section.settings.caption_1 -}}
+        {%- if section.settings.caption_1 != blank and section.settings.caption_2 != blank %} · {% endif -%}
+        {{- section.settings.caption_2 -}}
+      </p>
+    {%- endif -%}
 
-        {%- if section.settings.image_1 != blank -%}
-          <figure class="n-fab__tile n-media" data-n-reveal style="--n-delay: 140ms;">
-            {{ section.settings.image_1 | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 18vw, 45vw', loading: 'eager', alt: section.settings.image_1.alt }}
-          </figure>
-        {%- endif -%}
-        {%- if section.settings.image_2 != blank -%}
-          <figure class="n-fab__tile n-media" data-n-reveal style="--n-delay: 240ms;">
-            {{ section.settings.image_2 | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 18vw, 45vw', loading: 'lazy', alt: section.settings.image_2.alt }}
-          </figure>
-        {%- endif -%}
-        {%- if section.settings.caption_1 != blank or section.settings.caption_2 != blank -%}
-          <p class="n-fab__caption">
-            {{- section.settings.caption_1 -}}
-            {%- if section.settings.caption_1 != blank and section.settings.caption_2 != blank %} · {% endif -%}
-            {{- section.settings.caption_2 -}}
-          </p>
-        {%- endif -%}
-      </div>
+    <div class="n-fab-hero__intro">
+      {%- if section.settings.text != blank -%}
+        <div class="n-body" data-n-reveal>{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if pillars.size > 0 -%}
+        <ul class="n-fab-pillars" role="list" data-n-reveal style="--n-delay: 100ms;">
+          {%- for block in pillars -%}
+            <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
     </div>
 
     {%- if jumps.size > 0 -%}
