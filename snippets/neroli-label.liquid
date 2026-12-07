@@ -1,0 +1,40 @@
+{%- doc -%}
+  Returns the text of the one Néroli label a product should show, or nothing.
+  Order: Best seller (tag) > Only a few left (real stock) > Our favourite (tag).
+  Tags are set on the product in Shopify admin; stock comes from real inventory.
+
+  @param {product} product - The product to check
+{%- enddoc -%}
+{%- liquid
+  assign n_out = ''
+  if product != blank and product.available and settings.n_labels_enable != false
+    assign n_tags = product.tags | join: '|' | downcase | split: '|'
+    assign n_best = settings.n_label_best_tag | default: 'badge:best-seller' | downcase | strip
+    assign n_fav = settings.n_label_fav_tag | default: 'badge:favourite' | downcase | strip
+
+    assign n_low = false
+    if settings.n_label_low_enable
+      assign n_total = 0
+      assign n_untracked = false
+      for n_v in product.variants
+        if n_v.inventory_management != 'shopify' or n_v.inventory_policy != 'deny'
+          assign n_untracked = true
+        elsif n_v.inventory_quantity > 0
+          assign n_total = n_total | plus: n_v.inventory_quantity
+        endif
+      endfor
+      if n_untracked == false and n_total > 0 and n_total <= settings.n_label_low_threshold
+        assign n_low = true
+      endif
+    endif
+
+    if n_tags contains n_best
+      assign n_out = settings.n_label_best_text
+    elsif n_low
+      assign n_out = settings.n_label_low_text
+    elsif n_tags contains n_fav
+      assign n_out = settings.n_label_fav_text
+    endif
+  endif
+-%}
+{{- n_out -}}

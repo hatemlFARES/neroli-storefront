@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "neroli_loader": {
@@ -129,6 +138,7 @@
                 "padding-inline-end": 0
               },
               "blocks": {
+                "neroli_label": { "type": "neroli-product-label", "settings": {}, "blocks": {} },
                 "text_xrnftG": {
                   "type": "text",
                   "name": "t:names.product_title",
@@ -179,6 +189,7 @@
                 }
               },
               "block_order": [
+                "neroli_label",
                 "text_xrnftG",
                 "price_tVjtKg"
               ]

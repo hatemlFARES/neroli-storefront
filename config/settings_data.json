@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
     "logo_height": 30,
@@ -98,7 +107,15 @@
       "foreground": "#2C2E3C",
       "color1": "#2C2E3C",
       "color2": "#DEDBD8"
-    }
+    },
+    "n_labels_enable": true,
+    "n_label_best_text": "Best seller",
+    "n_label_best_tag": "badge:best-seller",
+    "n_label_low_enable": true,
+    "n_label_low_text": "Only a few left",
+    "n_label_low_threshold": 5,
+    "n_label_fav_text": "Our favourite",
+    "n_label_fav_tag": "badge:favourite"
   },
   "presets": {
     "Horizon": {

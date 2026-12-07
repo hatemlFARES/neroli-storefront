@@ -43,6 +43,8 @@
             {%- unless product.available -%}
               <span class="n-card__badge">Sold out</span>
             {%- endunless -%}
+              {%- capture n_label -%}{%- render 'neroli-label', product: product -%}{%- endcapture -%}
+              {%- if n_label != blank -%}<span class="n-card__badge n-card__badge--label">{{ n_label }}</span>{%- endif -%}
             {%- if primary -%}
               {{
                 primary

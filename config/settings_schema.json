@@ -2117,4 +2117,22 @@
       }
     ]
   }
+,
+  {
+    "name": "Néroli labels",
+    "settings": [
+      { "type": "paragraph", "content": "Small labels on product cards and above the product title. A product shows one label at a time: Best seller first, then Low stock, then Our favourite." },
+      { "type": "checkbox", "id": "n_labels_enable", "label": "Show labels", "default": true },
+      { "type": "header", "content": "Best seller" },
+      { "type": "text", "id": "n_label_best_text", "label": "Label", "default": "Best seller" },
+      { "type": "text", "id": "n_label_best_tag", "label": "Product tag", "default": "badge:best-seller", "info": "Add this tag to a product in Shopify admin to show the label." },
+      { "type": "header", "content": "Low stock" },
+      { "type": "checkbox", "id": "n_label_low_enable", "label": "Show when stock is low", "default": true },
+      { "type": "text", "id": "n_label_low_text", "label": "Label", "default": "Only a few left" },
+      { "type": "range", "id": "n_label_low_threshold", "label": "Show when total pieces left is at or below", "min": 1, "max": 20, "step": 1, "default": 5, "info": "Uses real Shopify stock across all sizes and colours." },
+      { "type": "header", "content": "Our favourite" },
+      { "type": "text", "id": "n_label_fav_text", "label": "Label", "default": "Our favourite" },
+      { "type": "text", "id": "n_label_fav_tag", "label": "Product tag", "default": "badge:favourite" }
+    ]
+  }
 ]

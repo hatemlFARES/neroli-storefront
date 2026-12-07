@@ -1,0 +1,87 @@
+{%- comment -%}
+  Product card for the Néroli catalog.
+  Accepts: product, cta (hover button label), eager (load the image right away).
+{%- endcomment -%}
+
+{%- liquid
+  assign primary = product.featured_media.preview_image
+  assign hover = product.media[1].preview_image
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+
+  assign size_option = product.options_with_values | where: 'name', 'Size' | first
+  assign size_order = 'XS,S,M,L,XL,XXL' | split: ','
+  assign sizes = ''
+  if size_option
+    for s in size_order
+      if size_option.values contains s
+        assign sizes = sizes | append: s | append: ' · '
+      endif
+    endfor
+    assign sizes = sizes | remove_last: ' · '
+  endif
+-%}
+
+<li class="nc-card">
+  <a href="{{ product.url }}" class="nc-card__link{% if hover %} nc-card__link--has-hover{% endif %}">
+    <div class="nc-card__media">
+      {%- unless product.available -%}
+        <span class="nc-card__badge">Sold out</span>
+      {%- else -%}
+        {%- if product.compare_at_price > product.price -%}
+          <span class="nc-card__badge">Sale</span>
+        {%- else -%}
+          {%- capture n_label -%}{%- render 'neroli-label', product: product -%}{%- endcapture -%}
+          {%- if n_label != blank -%}<span class="nc-card__badge nc-card__badge--label">{{ n_label }}</span>{%- endif -%}
+        {%- endif -%}
+      {%- endunless -%}
+
+      {%- if primary -%}
+        {{
+          primary
+          | image_url: width: 1200
+          | image_tag:
+            widths: '360, 540, 720, 960, 1200',
+            sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+            class: 'nc-card__image',
+            loading: loading,
+            alt: product.title
+        }}
+        {%- if hover -%}
+          {{
+            hover
+            | image_url: width: 1200
+            | image_tag:
+              widths: '360, 540, 720, 960, 1200',
+              sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+              class: 'nc-card__image nc-card__image--hover',
+              loading: 'lazy',
+              alt: ''
+          }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'apparel-1' | placeholder_svg_tag: 'nc-card__image' }}
+      {%- endif -%}
+
+      {%- if cta != blank -%}
+        <span class="nc-card__cta">{{ cta }}</span>
+      {%- endif -%}
+    </div>
+
+    <div class="nc-card__info">
+      <h2 class="nc-card__title">{{ product.title }}</h2>
+      <span class="nc-card__price">
+        {%- if product.compare_at_price > product.price -%}
+          <s>{{ product.compare_at_price | money }}</s>
+        {%- endif -%}
+        {%- if product.price_varies -%}From {% endif -%}
+        {{ product.price | money }}
+      </span>
+      {%- if sizes != blank -%}
+        <span class="nc-card__sizes">{{ sizes }}</span>
+      {%- endif -%}
+    </div>
+  </a>
+</li>

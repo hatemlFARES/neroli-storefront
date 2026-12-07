@@ -1,0 +1,16 @@
+{%- capture n_label -%}{%- render 'neroli-label', product: closest.product -%}{%- endcapture -%}
+{%- if n_label != blank -%}
+  <p class="n-pdp-label" {{ block.shopify_attributes }}><span>{{ n_label }}</span></p>
+{%- elsif request.design_mode -%}
+  <p class="n-pdp-label n-pdp-label--empty" {{ block.shopify_attributes }}><span>Label (none for this product)</span></p>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product label (Néroli)",
+  "settings": [
+    { "type": "paragraph", "content": "Shows Best seller, Only a few left or Our favourite. Edit the wording in Theme settings → Néroli labels." }
+  ],
+  "presets": [{ "name": "Product label (Néroli)" }]
+}
+{% endschema %}

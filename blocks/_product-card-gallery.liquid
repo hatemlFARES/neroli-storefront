@@ -4,7 +4,8 @@
 
 {% capture children %}
   {% unless product == blank %}
-    {%- if product.available == false or product.compare_at_price > product.price -%}
+    {%- capture n_label -%}{%- render 'neroli-label', product: product -%}{%- endcapture -%}
+    {%- if product.available == false or product.compare_at_price > product.price or n_label != blank -%}
       <div
         class="product-badges product-badges--{{ settings.badge_position }}"
         style="
@@ -22,6 +23,8 @@
             {{ 'content.product_badge_sold_out' | t }}
           {%- elsif product.compare_at_price > product.price -%}
             {{ 'content.product_badge_sale' | t }}
+          {%- elsif n_label != blank -%}
+            {{ n_label }}
           {%- endif -%}
         </div>
       </div>
